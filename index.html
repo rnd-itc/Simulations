@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סימולציות ITC — כרטיסיות תרגול</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Heebo',Arial,sans-serif;direction:rtl;background:#f0f2f5;min-height:100vh}
+/* ── LANDING ── */
+#landing{position:fixed;inset:0;z-index:9999;background:#0b1829;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.ld-blob{position:absolute;border-radius:50%;pointer-events:none}
+.ld-card{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;animation:fadeup .9s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.ld-logo-wrap{background:#fff;border-radius:14px;padding:10px 22px;display:inline-block;margin-bottom:26px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.ld-logo{height:52px;display:block}
+.ld-eye{font-size:11px;font-weight:700;letter-spacing:3px;color:#1A6B6B;text-transform:uppercase;margin-bottom:10px}
+.ld-h1{font-size:clamp(26px,5vw,44px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+.ld-h1 em{font-style:normal;background:linear-gradient(100deg,#1A6B6B,#8B1847,#4A1F78);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ld-line{width:56px;height:3px;background:linear-gradient(90deg,#1A6B6B,#8B1847);border-radius:3px;margin:0 auto 20px}
+.ld-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.7;max-width:400px;margin-bottom:34px}
+.ld-btn{padding:14px 48px;border-radius:50px;font-family:'Heebo',Arial,sans-serif;font-size:17px;font-weight:700;cursor:pointer;border:none;color:#fff;background:linear-gradient(135deg,#1A6B6B,#1B3B6F 50%,#4A1F78);box-shadow:0 8px 28px rgba(26,107,107,.5);margin-bottom:20px;display:inline-block}
+.ld-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(26,107,107,.65)}
+.ld-meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:12px;color:rgba(255,255,255,.3)}
+.ld-meta span{display:flex;align-items:center;gap:4px}
+/* ── MANAGER OVERLAY ── */
+#mgr-ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:8000;background:#f0f2f5;overflow-y:auto;direction:rtl;font-family:'Heebo',Arial,sans-serif}
+/* ── APP ── */
+#app{padding:0;min-height:100vh;max-width:860px;margin:0 auto;padding:16px 12px 40px}
+/* ── TOP BAR ── */
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mgr-btn{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid #1B3B6F;background:#fff;color:#1B3B6F;font-family:'Heebo',Arial,sans-serif}
+.mgr-btn:hover{background:#1B3B6F;color:#fff}
+.nav-nums{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.nnum{width:32px;height:32px;border-radius:50%;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:'Heebo',Arial,sans-serif;background:#e5e7eb;color:#555}
+.nnum.active{color:#fff}
+/* ── CARD ── */
+.card{background:#fff;border-radius:18px;box-shadow:0 2px 16px rgba(0,0,0,.07);overflow:hidden;margin-bottom:12px}
+.card-head{padding:16px 18px 12px;border-bottom:1px solid #f0f0f0}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.tag-main{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;color:#fff}
+.tag-sec{padding:3px 10px;border-radius:12px;font-size:11px;background:#f0f0f0;color:#666}
+.diff{padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700;background:#f5f0ff;color:#6d28d9}
+.card-title{font-size:20px;font-weight:700;margin:4px 0;line-height:1.3}
+.card-sub{font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;opacity:.8;color:#555}
+/* ── TABS ── */
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid #eee;padding:0 14px;gap:2px;background:#fafafa}
+.ctab{padding:10px 14px;border:none;background:transparent;font-size:12px;font-weight:400;cursor:pointer;border-bottom:2.5px solid transparent;font-family:'Heebo',Arial,sans-serif;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.ctab i{font-size:13px}
+/* ── TAB CONTENT ── */
+.tab-content{padding:16px 18px;min-height:220px}
+.intro-text{font-size:14px;line-height:1.75;color:#333;margin-bottom:16px}
+.goals-box{background:#f8f9ff;border-radius:10px;padding:12px 16px}
+.goals-box .gl{font-size:12px;font-weight:700;color:#1B3B6F;margin-bottom:8px}
+.goals-box ul{padding-right:16px}
+.goals-box li{font-size:13px;line-height:1.7;color:#444}
+.case-text{font-size:13px;line-height:1.8;color:#333;white-space:pre-wrap;margin-bottom:14px}
+.cues-box{background:#fffbf0;border-radius:10px;padding:12px 16px;border-right:3px solid #f59e0b}
+.cues-box .cl{font-size:12px;font-weight:700;color:#92400e;margin-bottom:6px}
+.cue-item{font-size:13px;color:#555;padding:3px 0}
+.step-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f5f5f5}
+.step-circ{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px}
+.step-lbl{font-size:11px;font-weight:700;background:#f0f0f0;padding:2px 7px;border-radius:6px;margin-left:6px}
+.step-t{font-size:10px;padding:2px 6px;border-radius:6px;margin-right:4px}
+.step-desc{font-size:13px;line-height:1.65;color:#444;margin-top:4px}
+.score-btn{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;border:none;font-family:'Heebo',Arial,sans-serif;white-space:nowrap;flex-shrink:0;margin-top:4px}
+.score-btn.done{background:#22c55e;color:#fff}
+.score-btn.undone{background:#f0f0f0;color:#999;border:1px solid #e0e0e0}
+.score-summary{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:13px;text-align:center;font-weight:700}
+.disc-row{display:flex;gap:9px;margin-bottom:10px;background:#fafafa;border-radius:10px;padding:10px 12px}
+.disc-n{font-size:15px;font-weight:700;flex-shrink:0}
+.disc-q{font-size:13px;line-height:1.65;color:#333}
+/* ── ANSWERS TAB ── */
+.ans-locked{text-align:center;padding:50px 20px}
+.ans-locked .lock-ico{font-size:52px;margin-bottom:14px;opacity:.3}
+.ans-locked p{font-size:14px;line-height:1.7;color:#888;max-width:260px;margin:0 auto}
+.ans-section{margin-bottom:12px;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb}
+.ans-hd{padding:10px 16px;font-size:13px;font-weight:700;color:#fff}
+.ans-bd{padding:14px 16px;font-size:13px;line-height:1.8;color:#333;background:#fff;white-space:pre-wrap;direction:rtl}
+/* ── CLAIM BAR ── */
+.claim-bar{padding:10px 18px;display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:10px;flex-wrap:wrap}
+.cb-taken{background:#f0fdf4;border-top:1px solid #bbf7d0}
+.cb-free{background:#f8f9ff;border-top:1px solid #e0e7ff;justify-content:flex-end}
+.claim-action-btn{padding:8px 20px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;border:none;color:#fff;font-family:'Heebo',Arial,sans-serif}
+.btn-unclaim{padding:5px 12px;border-radius:8px;font-family:'Heebo',Arial,sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #fca5a5;background:#fff5f5;color:#dc2626}
+/* ── CARD FOOTER ── */
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid #f0f0f0;background:#fafafa}
+.foot-dots{display:flex;gap:5px}
+.fdot{width:8px;height:8px;border-radius:50%;background:#ddd}
+.fdot.active{width:12px;border-radius:4px}
+.foot-nav button{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #ddd;background:#fff;font-family:'Heebo',Arial,sans-serif;margin-right:4px}
+/* ── SCREENS ── */
+.screen-wrap{display:flex;align-items:center;justify-content:center;min-height:70vh;padding:20px}
+.screen-box{background:#fff;border-radius:18px;padding:32px 28px;width:320px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.sc-title{font-size:18px;font-weight:700;color:#1B3B6F;margin-bottom:6px}
+.sc-sub{font-size:13px;color:#888;margin-bottom:16px}
+.fl{font-size:12px;font-weight:700;color:#555;margin-bottom:6px}
+.fi{width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:15px;font-family:'Heebo',Arial,sans-serif;outline:none;margin-bottom:14px;direction:rtl}
+.fi:focus{border-color:#1B3B6F}
+.btns-row{display:flex;gap:8px;justify-content:flex-end}
+.btns{padding:9px 16px;border-radius:9px;border:1px solid #ddd;background:#f5f5f5;font-size:14px;font-weight:600;cursor:pointer;font-family:'Heebo',Arial,sans-serif}
+.btnp{padding:9px 22px;border-radius:9px;border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Heebo',Arial,sans-serif}
+.errmsg{background:#fee2e2;color:#dc2626;padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+.okmsg{background:#dcfce7;color:#15803d;padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+/* ── MANAGER ── */
+.mgr-panel{max-width:700px;margin:0 auto;padding:20px 16px 60px}
+.mgr-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.mgr-head-t{font-size:17px;font-weight:700;color:#1B3B6F}
+.mgr-tabs{display:flex;gap:8px;margin-bottom:18px}
+.mtab{padding:7px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:2px solid transparent;font-family:'Heebo',Arial,sans-serif}
+.mtab.active{border-color:#1B3B6F;color:#1B3B6F;background:#eff6ff}
+.mtab:not(.active){background:#e5e7eb;color:#666}
+.ov-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;margin-bottom:6px;flex-wrap:wrap}
+.ov-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.ov-info{flex:1;min-width:0}
+.ov-title{font-size:13px;font-weight:700;color:#111}
+.ov-names{font-size:11px;color:#15803d;margin-top:1px}
+.ov-free{font-size:11px;color:#aaa}
+.btndanger{padding:5px 10px;border-radius:8px;font-family:'Heebo',Arial,sans-serif;font-size:11px;font-weight:700;cursor:pointer;border:none;background:#fee2e2;color:#dc2626}
+.btn-assign{padding:5px 10px;border-radius:8px;font-family:'Heebo',Arial,sans-serif;font-size:11px;font-weight:700;cursor:pointer;border:none;background:#f0fdf4;color:#15803d}
+.assign-form{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;margin-top:6px}
+.assign-input{width:100%;padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-family:'Heebo',Arial,sans-serif;font-size:13px;direction:rtl;background:#fff;margin-bottom:7px;outline:none}
+.assign-input:focus{border-color:#1A6B6B}
+.assign-btns{display:flex;gap:8px;justify-content:flex-end}
+.edit-section{margin-bottom:14px}
+.edit-lbl{font-size:12px;font-weight:700;color:#555;margin-bottom:5px}
+.edit-in{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-family:'Heebo',Arial,sans-serif;font-size:13px;direction:rtl;outline:none}
+.edit-in:focus{border-color:#1A6B6B}
+.edit-ta{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-family:'Heebo',Arial,sans-serif;font-size:13px;direction:rtl;resize:vertical;outline:none}
+.edit-ta:focus{border-color:#1A6B6B}
+.edit-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.etab{padding:5px 14px;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid #ddd;background:#fff;font-family:'Heebo',Arial,sans-serif}
+.etab.active{background:#1A6B6B;color:#fff;border-color:#1A6B6B}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="ld-blob" style="width:320px;height:320px;background:#1A6B6B;opacity:.12;top:-90px;right:-110px"></div>
+  <div class="ld-blob" style="width:240px;height:240px;background:#8B1847;opacity:.12;bottom:-70px;left:-90px"></div>
+  <div class="ld-card">
+    <div class="ld-logo-wrap"><img class="ld-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADgAjMDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAYHBQgDBAkBAv/EAEYQAAEEAQIDBQUDCAgGAgMAAAABAgMEBQYRBxIhCBMxQVEUImFxgRWRsSMyNTdzdaGyCRhCUmJydMEzVZOz0dMWgiRW8P/EABsBAQACAwEBAAAAAAAAAAAAAAAEBQEDBgIH/8QAKBEBAAIBAwQCAgIDAQAAAAAAAAECAwQFERIhMUEGURNhInEyobGB/9oADAMBAAIRAxEAPwDcsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABw3rdajVfauTxwQMTdz5HIiIQ1eK2ikuezfabl67d4kD+X79ivO0VnbUmeiwbJHNrQxte5qL0c5U33UqUn4dJFq9Vp8uH3f5Tl02pnDgrHFe0zP3/pudj7tTIVGW6ViKxBIm7ZI3IqKc5QHZ5ztmvnpMK57nVrDVc1q+DXJ5l/O3Vqoi7Lt0Ui5sX47dLpdp3GNw00ZojifEx+1C8Y+MV6hmJsHplzGdwvJNZVN93eaN/8AJAMHxf1tjbrZ5skt6Pfd0U6JsqenTwInq6tZqamyNe21zZm2H83N4+JiilvmvNueXCarddXfPN+uY4nx9N29Aaop6u03Bl6icnN7ssa+LHp4oSApzsr1rUWkrk8qOSGWf8mi+e3ipcMj2xxukeuzWoqqvoiFjitNqRMvoO3Z759LTLfzMP0DXziFxFy2UyU1XG2ZKlGNytRI12V+3mqmC09rbUOGuMmhyE0saLu+KR27XJ8ivtuuKt+njt9qzJ8hwUy9ERMx9toAYvSuZgz+Dr5KDokrfeb/AHV80MoWdbRaOYX1L1vWLV8SAAy9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTXGvinawV12BwDmttIn5edU35PgnxJGl0uTU5OjH5Q9drsWixTlyz2/wCrlBqHQ4oa3qXEs/btmbZd1ZK7mav0NjOFWtYdaYBbSsSK5AqMsRp4IvqnwUl6zas2lr127x+kDbd+02vv+OsTFv37Qvj9o67dnZqLHQvn5WIywxibuRE8FRPTYpBWuR3KrV5t9ttuu5umqIqbKiKi+SnQXC4lbPtK46t32+/P3abmjFq+ivTMcqzdPi1dZnnNjv08+e3KpuAWjrtWw/UORgfA1W8tdj02cv8Ai29C6AiIibIiIieSAj5ck5LdUr/bdvx6DBGGnf8Af3Kt+KHCbF6xsrka9j2DIqmzpEbu2T/Mn+5CMH2epm3mvzOchdWau6srtVXO+G6omxf4I1sFLTzMNWbZtHmy/lvTu6WExdLDYyHHY+FsNeFqNY1Dky0L7OLt1412fLA9jfmrVRDsg2cRxwsuiIr0x4ahZCvLVvTV5mubJG9WuRybL4nAbJa14eYbUk623c1W2qbLLGn53zQw+n+EWGoXG2b1mW7yLu1jk2bv8fU56+15uviPH24rJ8f1MZemvEx9spwWo2KWioFsI5qzOWRrV8UQmx+Y2MjjbHG1GsamyIngiGJ1RqCngaiS2F5pH/8ADjTxcXXVTTYebzxER5dhgx10+GtOe0QzAKyTiZa7/dcfF3W/hzLuTjTedp52l7RVds5vR8a+LVI+l3TS6q3Rjt3eqZqXniJZUAFg2gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+GyxuldEj0V7U3VvmiH7MdW/T1j9kn4gZEAADT3jBVs1OIeWbZa5FfMr27+bV8DcIhnEjh5iNaQMfYVa92NNo7DE67ei+qFptWtppc0zfxPZR7/tuTX6eK4/8AKJ5/tqEXv2VKlpJctdVrkrKxsaKvgrt9/wAEUUOADkuIt3MotdF8I2e8qFzaZweO07iIsZjIEigjT6uXzVfiWm67phyYJxYp5mVDsOxanDqYz546Yr/tkwAcu7oAAAAAAAAAAAp3itLNJquSORV5I42pGnw23/FVLiIpr3SqZ2NlmsqMuRJypv4PT0Kje9Lk1OlmuPzE88fbRqKTenEKcJlwklmbqN8TFXu3xLz/AE8DHJo3UCz917E5F32336Fj6F0u3AVnSTOSS3L+eqeDU9EOY2fbtTOqreazEV88oeDFfrieEmAB3yzAAAAAAAAAAAAOpmb8OKxVnI2UcsNaNZHo1N12RN+iAdsFMr2jtBMTmljycbP7T3VlRET1JplOJOmaWgE1xHZfbw3u7ywt3VN1ROqfDfqBMgVdqvjroXT0tRk1me17RBHOrq8auSJj0RzVcvl0VFJHmuIemsZw/XXDrS2MPsxe8iTdfecjU6fNQJcCIao4hYHTumsbqK+6b7NyCsSOZrd0aj0RWq70Tqc2uNeYHSGm6+eycz3VLL2Mg7pOZZFf4bASkFca54xaX0fmUxWUhvunWJku8UCuTZybp1MroziVpbVum8hnMLcWaHHxufaiVu0kfK1XdU+SKBMgVxb4xaWh0FX1nGy5Yxs87oE7qLdzXJ47p6ET46a2p6r7OuVz+i8jLKqywtR0Cqkkbu9ZuionVF2AvMFE4XtFaIx+Bow5BuTZLHCxkj3wL1dsiL1+Zd2LuQ5HG1b9dVWGzCyaPfx5XIip/BQOwCrdW8dNGaa1Nc09dS7JdqO5ZWxQq5EM9w64m6V13DbXBW3OnppvPXkbyyMTyXb6ATQFE8X+INLVfBfP5DSli22WhZ7iRY0VHo5q9dtj7he0VojH6ex0GQbk2yxVoopXvgXq9Goi9V+O4F6gh0/EbT1fUmGwVl8sM+ZhSWk97dmP3TdE39Tt53W2Gw+ssVpSy6R2SybFkgYxu6I1FVN19E6KBJgVHme0BojE5O1RuR5Jjqsqxyv9nXlRU8V39CVZTiVpaloOvrZtxbOHsPYxksSb9XKqdU8tlTqBMgRK5xB0/V1FgsFJJJ7Xm40kqIjeit+J1YeJ+mpZ9TwsfMr9NK5L6cnhsuy7evgBNwQDJ8WdMUdD0NXuS1Ljrz+SLu4lc7f4oYPEdoLQF/K18fLPbpPsO5I32IVa1Xem4Ftg+Mc17GvY5HNcm6KnmhUeT7QWisffsU54MpzwPVj1Ssu26LsBboIjpHiLpjVWlLuo8NcWxUoxvfZbts+PlarlRU9dkU6MXFXTU3DtddQ+0yYlsise5rN3N2XZVVPQCeAiGp+IumtP6Hrawt2lfjbSsSBY03dIr/BET18fuPuU4gYLHajwun7azR3czH3lVFb0228wJcDWPQnFSponiFr2tqlcrOyfIx+xo2Nz2ta1rubb08ULU03xl0pqDTeXzuNbclrYlEW03u/eRF9EAsgEZj1zp+Th8uuY7XPh0r9+sieKN322+e/QxOV4qaZxml8PqK2tiOnl5Gx1lVnXdy7JuBPAV5xA4vaZ0VnW4fKxXn2HQNnRYYVc3lcqonX6KYXEdoLQ2SzVPERJfjs3JUjiSSFW7qoFugq7VXHHSOnNQ3MJegyLrNN/JIsddXN32Rei/UkHDbiTpbX8VhcBcc+asv5aCRvK9nzQCYmOrfp6x+yT8TImOrfp6x+yT8QMifHKjUVzlRETqqqfSnO1nqi7p7hylWhK+GXJzezrI1dlRm27k+qIqG7T4Zz5a449vN7dMTLM6k448OcFkHUZ837TMxeV/ssTpGtX/MibL9FUlOi9aaZ1jUdZ09lobiMTd7E3a9nzauyp8zzqVVVd1XdSVcKdUX9Ja5xmVpSva1s7WzMRekkars5q/NNzpM2wY4xz0WnqRK6qee8dnoYD4xeZiO9U3PpyqaFCcSu1LojQmsb2l8phs7PbpqiPfBHErF3Tfpu9F/gX2eYfa+/X/qP9o3+UDfHWXGfTeleGWM1/kKOTkx2Rax0UULGLK3mTdN0VyJ/ErH+ujwz/AOSam/6EP/sMpkeGdjin2ZdIafrZFlFzKkEqyObui7NToVLb7FeUr1Zp11bAqRsc/buvHZNwLG/ro8M/+Sam/wChD/7B/XR4Z/8AJNTf9CH/ANhoxisI6/q6vp9JkY6a2lbvNuiKrttzaX+pNlf/ANug/wCkBtfwp15ieI2kINTYavbr1JnK1rLLWteip6oiqn8TE8UuMvD7huqQakzkbLypzNpV2rLMqeqtT83/AO2xBu5l7OvZuuRTXmXblVrkrvRNuaR3gaLaTwGruL3ERaVV0mQy+Qe6aeaVVVGJv1c5fJE3A3Qh7ZvDB9zuX4vUUcW+3fOrxq357I/f+BcnDXiZoriJRdZ0pnILro03lgVFZNH82ORF2+Ph8TUa92K9TxYdZqupKc19G79yrFRqr6IpQuncpqnhDxPbN+XoZTFWeSzDvtztRfeavqip/sB6xgw+ic9X1PpTG56qqLFdrtlTbyVU6oZgAAAAAAAAAAAAAAAAAY3VGTr4bTt/K24u9gqQPlkZtvzIibqhkiN8Ua1i5w7z1WrE6aeWjKyNjU6uVWrsiAR3RuUwHELhI7UjNO1akN6rP+QkhYqt5eZviifDcqXg06m3sva0hyDEkowJc/JqvgnK7ohZPZ6xOSxfZ7oYvIUpa11lay10L27ORVe/bp8d0Kqw2A1Tj+zFqrEMw1xMjdvOjZByLzuY92yrt6bKGU77NWkMS7gBUdkcfBamyVeSWeSZiPc5q78ibr12RuyJ8irMXI+Psu8QcRzOdWx+QWOBFXdGor9+n3FnZfWGd4f6HwWicLo3IZHIfY0ELJY2L3bJFjRqo5fgphr/AA6zmD7LmdxMlWSznso72meGNN3cznovL9EAyPEvIwU+yZiYZa7LM13G1K8EbvN7mJsqfFCr9FX9Q6w1ToPhZqOnPHZ0/kEu2XPXdskMbFexF9eibfUsTU2n89nKvCfSy42y2pTrw2cg9We7G5rETkd8ehmOOGmMxp/XOA4o6Px8lq3RkbWyNWFu7p67vdXp6oiqn1AuixjsfYdzWKNaZ2228kTXLt9UNf8AhZj4I+0BxOw1KJkFaxj/APhMTZvM5Wpvt9VNhKU6WakVhGOYkjEdyuTZU3TwUprhfhMtT7R2uMraoTRUbVRjYJ3N916o5nRF+ihh1Ox+2vb4W3sVdgjmbWyVhjmSMRydXr5KdXs1U6kHEPifiK0EbsTFkIXRwq1HRtcqOVdkXp6/cRDQNjijpa/qjS+ldIySuuZGR8V+fdscTVVfeT1Lv4HcP3aC01YjvWfbMxkp1tZCx/fkXyT4Juv3hlXvaVr1MzqjSPD3GU60c2RuJPZWKFqKkbV8FVEL8oVoqVGCnCm0UETYmJ6NamyfgUxovBZbP9onP6wy9CaGjjo0qY5ZW7I7/E0uTLW/YMXbvdzJP7PC+Xu403c/lRV2T4rsGFE8Oa1a12ntdts1oZ2o1uySRo7b7zg01Wr47tlZyvRgjrQzaf7ySOJqNaruZib7J0MrwCxOdyfELVPEPLYmbE18q9G1K8ybPVqeaofvFYPLs7XWSzj8fOmMfgu6bZVvuK/nau2/r4hljeyLVSSlq+O1W5on5eXZsse7Xe8vr4nztN16mW1Jovh1jKVaObKX0tWu7hajkhj8OqJ4L76fQvyvXr12qkEMcSKu6oxqJupSmisJmNRdpLUWsczj569DE1mUMWsrdkei7q5yfVF+8COdrNlt8ujdK6XqNkzMUvfVnNXZ8TY06bL9Di4AZ23xT4y29b5CnJB9jYiGgjZE22mXdZNv/sir8lJfh8Llc52mshqHIUJo8biKS16kkjfdkV3m06eKwGX4bcfLM+Hx01jS+qU72dIm7tq2E8VX0Req/UC3s5hcPZxd1tjF0pUkhfz80DV36L8DVfQtR9vsd6kgaqq2lkJZI0/uo16L+Km3GQar6FhrU3VYnIievQ164N6VzMHZv1Tg8jjbFa3ZmsrHC9mznIuypsgIdHgst/iPxC01qxuPs1sHpnFezpNYby+0Tq3b3PVEXzOpo5yZGbjnl63v1JbM8Mbk68yoqr0+9Di0LqPi3Pw+qaG0to2bHTxsWCXJ2UVqRtXpzIi+ZePBrh5S4f6GiwPO23YlVZr0zk376V3ivy8voBVegtbUNAdnjTNzL4Z+R9qt+zxwOYnRVd4+8ZzteYjFN4OyXYsdVinhuQOjkZE1rm7r16ofrtY6fyWW0pgKuDxkllYcpG90cDPzWp57IZjtSYnJZng9PQxdOW3adZgckUabu2ReqgTzQUj5dFYaSRyuc6nHuq/5UItwu1ZgOIL84sGna9dMbedVc6WJju9VP7XgSrQsEtbRuIrzxujljqRte13iiongVd2WcJlsNHq77VoTVPaMw+SLvG7c7VTxQMIpwlgipa34zUKkbYarYXq2FibNRe7XwT6qSHsr4eHL9n+TEZKB3c2p7Mb2vaqdFcvXqdjglgsrR4x8RbuQx00NO7OzuJJG+7KnTfb1J7xH1Ja0VgYbeH03PllfLyLXqt2VqeuyBlrNpHC6jyPFXCcG8y3mw+m8nJlUe5y/lIWpvGm3mm/T6qWdx0hevHjhv3MT1Riv35GqvKm5BNYaq1dleKOnNdYnh7l8dcx71iuryKvtFd3RWr8kVdja2BkFuOC5JWb3isRzVe1OZm/l8AMHr6fD6f0jmNQ2aFJXU6sk3M+Bqq56J7qLunm7ZCoeBFCDTXAPM6uy8DO9y0c1yVrkREVjt+Vqp9SS9qSrnM3o3HaSwlKxOuZyMMVuSJOkUCO3cq/Xl+44+PmIycHB2npDTlGaZ1l0NN6Qt/Mj6bqvwA1sweo9T1dAJwzvY6aKrq63BaxisXdscD5VSRvw6tau3lsvqXd2qcfHiuGeksdE1rW1slVjRETw2VDP8ZeG09vhlgrGnYEbqHSzIZaPInV/Kic7Prtv9DA8cG6g1xwo0pchwdxt/wC0IJLVZWLzRqipzKqegE4m1xjn8Ysfw8n0/BZllxDLrrsiNVW9VTk2VOvhv4+ZA+N9Oq7tB8N6FarBE1LSPckUaN36+eyHFl5pafa8r2I4XTSwaS52xJ4vc1zl5frtsZbhrpzV2s+LC8SdZ4r7Jr0olhxtJy7uT/EoE20prHB6q4k6p0q3AQpNgli721LGx3fK9qr06b9NtupANH1q+N7XmarUIY60E+O55I4m8rVXbx2QynBrB5fH8euJOTuUJ4Kdx9da8z27Nk2a7fZfM/WFwmWj7VeRzT6Ezcc/HKxthW+4rtvDcC7DHVv09Y/ZJ+JkTHVv09Y/ZJ+IYZErrtBaFn13oKalQ5ftGs7v6qOXZHOTxbv5bpuhYoNmHLbDeL18wxasWjiXmnlMdfxd2Slkqc9SxGqo6OVitcip8yxuAPDTLax1dStz1JYsLUlbNYne1Ua9EXfkb6qvh08Dda/hMRfkSS7jas70/tPiRVO3Vr16sSRVoY4Y08GsaiIXubf7XxzWteJn3yi10sRPMy5URERETwQAHPJYeYfa+/X/AKj/AGjf5T08PMPtffr/ANR/tG/ygegnAT9TelP3bD/KhLsz+iLn+nf/ACqRHgJ+pvSn7th/lQl2Z/RFz/Tv/lUDyj0l+uLH/vhv/cPWY8mdJfrix/74b/3D1mA1n/pD5pGcIaMTXKjJMg3mT12Qrj+jXrQP1Pq+26NqzxVazGP26ta50nMn15W/cWH/AEiX6p8b+8G/gQH+jU/Tus/9PU/GUDdoofjN2ZtNcS9bS6pt5q3jrE0TI5Y4YWuRyt6cyrunXbZPoXwAIzwv0hDoTRGP0tWvTXoaLORk0rUa5yfFEJMAAAAAAAAAAAAAAAAAAAOrl7M9PGWbVapJcmijVzIGLs6RUTo1PmB2gVtS4hZHJ359MXtNZPT+atUJ58eszkVJFaip0VPNFVPvMVgcjrbS9a5n9UPvXqVLTjrEldXbq6w16KqJ/i5UUC3gRHJa6x9WPS80UL5otROaldyL+aisRyKv0VCXAAAAAAAEM1bxHwWmsnfx19th09Gil6RGN33j326HQ0rxYwmczWNxMuPyOMnysTpMetqLlbZ2bzqjV9eXdfoBYQKvm416dWLErRx2Svy5RJVghgi3cnduVHb/AFQlegNZ4vWdC3YxzJ4JaVha1qvO3lkhkREdsqfJUUCSgrHOcZ8Bic1l8dLi8pLHh5u6u2o4d4ol9VUyV/ippmmuY51ncmKx1TJSq1v58Fhyoxzfu6gTwEMm4h4yvqbG4SzRuxLlIkfRsOZ+TnVU35UX1Oth+J2Luapq6du4vJYu3cWRKjrUXK2ZWbcyNX5KigTwAq7I8bNP0sllq8mLyr62IupTvXGQ7xQye6vVfT32/eBaIIXY4jYhMhksfSq3L9uhUjtuigZur43qiIrfvMTp3i7jc5kcvjqmn8ylrExo6zG6HqjlRrkZ/mVHIuwFlArPB8YcXlM/bwqYHMVrVOstmwksOyRsRN+vzOw/i9plKGAuMiuSR5+glzHoyPdZN+vd/wCbqgFiAgDOK+ml0Vm9UPbaiiwaKt+s+PaaJUTfZU+SHFgOLOHyuQXGuxWUp3X1Ft14J4tnWI0XZVb6gWICv8NxTxdzUuPwN/EZTE2Mi90dR9uLlZK9Gq7lRfXZFJ1fsx0qU9uXfu4Y1kdt6Im6gcwKtwnG7TuSnxiuxmVqU8ncbSq3JodonyudyNbv8XdDM2eJWOSLJLRxWSyEuNyD6FmKvHzOa9i9V+QE5BX+O4s6Zu4nH5BiWWNuZhuGWN7Nnw2XN3Rrk/8A7xMTDxy05IyS07FZZmNisrWlvLD+SY5HcvVfTcC1gU3a4uZLTGX1C/VmCvOw0N2JmLuVofcfDI1iNVV81Vztiw9Zatx2ltGT6qyEczqcMTZHMY3d6o7bZNvXqBIQVrQ4x6fndkIbePyVC1SxrsosFiLldJXaqI5zfXbdPvOxmeK+IxdavflxOVlxk0DZ1uxw7xsa7zX5AY21w9zcvaMg4hNmp/ZMeJSmrFe7vufnVd9tttuvqWoV/qTipicGjLU+Lyc+KdDFP9oxRc0KRybcrt/TqhlqWu8LbzV/FRrKk1Oi2+qq3ZJIVTfdvqBKgQLC8U8DmEoJQr3JZb+G+168aM958POrNv8ANuh+cJxSxd7UdPBXsTlMTZvKraq24uVsrk8kX1An5jq36esfsk/EyJjq36esfsk/EDIn4sTRV4HzzyMiijarnveuyNRPFVU/ZT3auzNvG6Bhp1XvjbfsJFK5q7e6ib7fXbY24MU5ckUj236bDOfLXHHt+8/2gtF42++rVhyGRRjlR0sMbUYvy5nIq/cS7h9xH0xrdrmYi09lpicz607eWRE9U6qi/RTRwzehMxcwOrcbk6Mjmyw2GLsi/nJv1avwVC8ybVi6P4+XS5tjw/jnomeW/APjF5mNX1Tc+nPOTDzD7X36/wDUf7Rv8p6eHmH2vv1/6j/aN/lA9BOAn6m9Kfu2H+VCXZn9EXP9O/8AlUiPAT9TelP3bD/KhLsz+iLn+nf/ACqB5R6S/XFj/wB8N/7h6zHkzpL9cWP/AHw3/uHrMBrL/SIse7hHj3o1Va3IN3X06Fe/0asjE1DrKJXtR7q1VWt36qiOl3X+KfebJdpXQ0mv+EuVwtZqOusZ39VPV7eqIed3CfXeouEHENctUgcyzBzVrtSVNkkbv7zF+O6AerZU/E/tA8PeHep3ad1DPf8AbmxNlcleBHtRHb7Iq8ydehTN7tsYv7Ic6npWf7QVnRr5PyaONWLljU/F7ik6eRr7eXzNpEVGJujE6J9Gtan8APUfQOq8VrbStPUmF7/2G21XRd/HyPVPihniPcN9ORaS0PidPQ7bUqzY3Knm7br/ABJCAAAAAAAAAAAAAAAAAAAEF1NhMra4w6Vzdeo5+OpUrcdmdHNRI3PVnKmyruu+y+CGf1zJNHpW+kOFt5p0kSxrTqujbJIjui7LI5rfPzUzYA1/4RaX4gZGroTH6v08uFo6Rp92rp7Eb5bUiNaxitSNzkRqNam+6ou6mwAAAAAAABRWv8W/NcbM/ioYu+ms6RcyJm+3M/mXb+J90RpjXGocnoB+pMC7AUNHxukkWxYZJPcn7l0LUakauRrER6qqq7ddkTYuZMPjEza5tKcX2isPcrY29/k335d/Q7wGvXCnQGsMNqbR9vJYaSvDQjuJaes0a93zyOVvg5d90Xy3LB4Y4LMYTWHETJZHHyRV8nlo7NJyPaqzxtrsaqoiL095FTrsWIAKNh0hqq9o7iTbkws1S5qOzJJSoSSxrLy+Ccyo7lRV+ZJcVwnw17Tz3Zn2+C/lcBQxeRjjmbtG2u3dEb0XZ3Mrt13VFLNAFMa1xup8hxG0ZjsZozK/Y2nr7JH5SSxX7uSNrdt0b3nPv82odTWFzXWo+I+jMhHwxztWlhL87rE8tqps5j2oxHIiTKu3Tfw32LyAEU1nrCTTud0/jW4ea83L2vZ3PimYjoOnRysVd3J8U6J5lX1NE6stcJeIyPwstfJ6ozDr9PHSSx97HH+RY1HqjuRHK2JXbI5dt9ty9JadWW1FakgjfPFv3b1burd/HY5wKo4aaWz+K4q5PMZDHPgozYOtWjmWRio6VqpzN2RVXp8tjJcMdP5rE8Qtf5PI0nwVMplI56UivaqTMSvExV2RVVPeaqddvAsUAVXFpjPpxH11lFx7/Y8li2QU5e8btK9E8ETfdPrsRDRekdXYWtw0fk9L3bEWmNPL7TBBLC6RLbuVvdt3eiK5EYi777dfE2DAGueqdI64zmjteyN0rYr5LWUjK1Wk6eL/APEjRqoss7kerU8d9mq5SScS9H6rm1Xi7mAqTTtpadmptsxysYrZlX3UTd26Kqefh8S6ABT2Q0xqy7V4TyWaM09nDZNLGWc+Ziuhb3EjVc5eb3urkTpv4kp4i6ls0crS0rXw8lxc1WnY2aOZiLE5G9EViruqLv4+BODgfUqvutuOgjdYYzkbIqe8jfRFA1oxuD4iz6N0Voufhzl6y4jUtO7avPt1VhSGO2kjnIiSq5fd3XbbctrhLp/MYXPa3s5Ok6tFkc5PZqOV7V72JzlVHJsq7fXZSxABTfD/AIZzWvtdNV1LVPudW/bWP7uZn5XkY1GOXbf3d9+nRehiKGhdWR8Ac7puTDyJlbN+WWGt3se7mLJui783L4eql9gCrdbaaz+ormgNOPx70wFN7L2Zm7xuyPgjRIYVTfdd5Hc3RFT8md/j3i8xntDO0zgsRNcmyEscbpWvY2OsxHIqvduqLt08ERSwwBSHE3Q+p8jrWxaxuNfbqf8Awe5i2TNkY1HWXvhVjNlci9Ua5d/Dp4nNln64q8Mq2hqHD7JXbE2MbWfcW3XZXicrdl5t5Ofp8GqXSAK01RpDLx9nd2jKMXt2UhxEFRrGORO8ezk32Vyom3RfEgOpcfrt+rsSmlNG3nWocK7FZK1ckiirNRzNkc1yPVz+VfRpsSAKjt8K/sLQcL8DNcn1LjNL/YtR0UrWMeu/Mrk322VXquy79EPmU0xqm7Y4YWJqM00uJnZJlHvlYqxLybKqrv73X03LdAAx1b9PWP2SfiZEx1b9PWP2SfiBkSHcX9GN1vo6ximSNits/KVnu8Eengi/BfAmIPVLzS0Wr5h7x5LY7xevmGhWc0bqjDXn0shg70crF23bCr2u+Tk3RSw+BvCfNZjUdTMZuhLSxVSRsypO3ldMqLujUavXbfxVfI2vkiik27yNj9vDdNz9oiImyIiIWeTdcl6dMRxK5y75lvj6YrxM+xE2TZPIAFUow1o4tdlCnr/XuR1VJrSag665HdwmPSRGbJt+d3ib/cbLgDCaEwDdLaPxenWWVtNx9ZkCTKzlV/Km2+267feZa5D7RUmrq7l72NzN9vDdNjlAGqmK7HFKhq6vqBNdzvdDcSz3X2aib7O5uXfvP9jasAAU3xj7OWgOJF1+VsQzYjLv/Pt09kST4vYvRV+KbFyADUOLsP4dLHNJr646Hf8ANTGtRdvn3hd/BzgfoXhc10+DpyWck9vK+9aVHS7ejdk2any6/Es0ADq5S/WxtR1my/lYngieKr6IdogvE+STvqkW693yq7b47lduuttotLbNWOZjx/6maDTRqc9cc+CbXkner3VBvd79OaTqv8CR6dz9TMxqkaLFO1Pejd+KL5lUGY0dJJHqGr3ar7zuV3yOK235FrJ1Na5bdVbTxxxHv6dJrNo0/wCGZxxxMQtYAH0Zx4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfEYxHq9Gojl6Ku3U+gAAABEuK2tqmhNJzZiePv51Xu60G+3eSL4Jv5J5r8EJaUL2x6VuXTGJuxtc6tBZVJNvBqq1URV/D6nvHEWtESnbbgpn1VMeTxMqczXGLiDk7z7P27JVaq7tigYjWN+Cboq/eWnwG415LJ52vprVkjJnWV5K1xE5Xc/k1yeHXwRU8zWwkPDWnav6/wNamxzplvwuTl8kR6Kq/REVSZbHWa+Hd6zbdLfT2rNIjiPPHhv4D4xFRiIviiH0gPmwDquyNBs3cuu10k8OVZE3O0ioqbou6BmazHmAABgAAAGN1Pl4cHhLOSnTdsTd0b/eXyQ101FrHPZq46ae9LGzf3I43bNanoVW47ti0PFbRzM+l5tGxZ9z5tWemse5bOmI1RhmZmkkaORk0fWNy/gpR+g9f5XDZGKK5Yks0XuRr2PXdW/FDYWGRksTJY3I5j2o5qp5ovgY02q0+7YLUmO3uHncds1Gz56zM/1MKrm0xm45Vj9ic/r0c1ybKSvR2mZMfJ7beVvf7bNYi78vz+JKwRdH8b0mlzRliZmY8c+mvUbznz4/xzxHPngAB0CpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6GoMPjs9iLGKytZtipYYrZGO/FPRTvgM1tNZ5jy1zznZna++5+H1GsdVy7oyeDmcxPTdF6/chY3CfhHgtByLeZK/IZRzVatmRqNRiL4o1vXb57ljA2TltMcTKwzbtq8+P8d79gpTtJ8Qsjp+Kvp7CTez2bLFfPO385jPJE9FX1+BdZrV2sMFcj1DSz7Y3PqzQ9y56J0Y5OqIvz3X7jWsvimDBn3Olc8cx34ifc+lMOyOQdP37r1lZd9+dZXc337l/wDZq4iZHI336Vzdl1le6WSnM9d39PFir59Ov0Ndi3Oy9gLl7XiZlsbm1KETldIqdFc5OVG/xVfoH0z5LptNk23LOWI7RzE/U+uP+NqiCcUuItPR0TKsMKW8lK3mbFzbNY3+85f9idmqHGZ9h3EfK+0c27XtRm/93lTbYgbhqLYMXNfMvmvxbasO46yaZv8AGsc8ffpJKnHHUzLiPs0cfLBv1ja1zV2+e6/gXbofVOO1ZhW5KgqtVF5ZYnL70bvRf/Jp6XN2Xn2ftXMMbzez91GrvTm3dt/uV2363LbLFLzzEus+T/HtFi0NtRgpFLU48e+/CyuL9Cxf0TabXRXOiVJFaidVRDXE29e1r2KxyIrVTZUXzK+1DwpwmRtvs1JX0nPXdzWpu3f4Iat72jLqrxlxeeOJhz/xvfsGhxzgz9o55iVEU4JbNqKCFivkkejWoidVU2uw0D6uHpVZPz4a7I3fNGoikZ0fw9w2nrCW2o6zaT82ST+z8kJiSNk2y+ira2TzKL8k3rFuN60wx/GvPf7mQAF65gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADqZfG0MvQloZKrFarSps+ORN0X/wdsB6raazFqzxMKsk4D6Efd9oRuRY3ffuWzt5Pl+bvt9Sw9P4TF4DHMx+Ipx1a7P7LE8V9VXzUyACZqdy1eqrFc2SbRH3IVvxc4aM1Y5mTxszK+TjbyuR6e5K3yRdvBU9SyAa8uGmavReOzxoddn0OaM2CeLQ1jqcHNZzW0hlgrQx77LK6XdNvXom5e3DrR9LR2DSjXd31iReexOqbK93onoiEmBH0+hxYLdVfK03T5JrdyxxiyzEV+o9/2AAmKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/9k=" alt="ITC"></div>
+    <div class="ld-eye">הכשרת מנהלי פרויקטים · 2026</div>
+    <h1 class="ld-h1">כרטיסיות <em>סימולציה</em></h1>
+    <div class="ld-line"></div>
+    <p class="ld-sub">תרגול מיומנויות מיפוי צרכים, הצעת מענה ועבודה עם לקוחות<br>בציר הקליני, הארגוני, הקהילתי והמערכתי</p>
+    <button class="ld-btn" id="enterBtn">
+      <i class="ti ti-arrow-left" style="vertical-align:-2px;margin-right:8px"></i>כניסה לסימולציות
+    </button>
+    <div class="ld-meta">
+      <span><i class="ti ti-cards"></i>10 תרחישים</span>
+      <span>·</span>
+      <span><i class="ti ti-git-branch"></i>4 צירי התערבות</span>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGER OVERLAY -->
+<div id="mgr-ov"></div>
+
+<!-- APP -->
+<div id="app"><div style="padding:60px;text-align:center;color:#888;font-size:14px">טוען...</div></div>
+
+<script>
+var SIMS=[
+{id:1,p:1,axis:"ציר קליני",type:"זיהוי צורך קליני + הפניה",title:"הצוות שלא בסדר",client:"ד\"ר מירב ס׳, רכזת אונקולוגיית ילדים, בית חולים",duration:"25–30 דק׳",difficulty:"בינוני",
+intro:"הסימולציה מתמקדת בזיהוי בקשה \'ארגונית\' שמאחוריה צורך קליני — בהקשר CTS. הצוות לא התאושש מאירוע בודד אלא צובר חשיפה מתמשכת. נציג ב (מנהל הפרויקט) לומד לשאול \'כמה זמן?\' לפני \'מה קרה?\', לזהות מסלול לפי מטריצת הלקוח, ולהציע מוצרי קואליציה מתאימים.",
+goals:["לזהות בקשה ארגונית שמאחוריה צורך קליני בהקשר CTS","לשאול 6 קטגוריות האבחון לפני כל הצעה","לבחור מוצר קואליציה לפי המטריצה — קליני/ארגוני","לאבחן מסלול לקוח: חירום פעיל? עיבוד? מוכנות?"],
+caseText:"ד\"ר מירב פונה לקואליציה:\n\n\"הצוות שלנו עובד מעולה אבל אנחנו קצת עייפים. מאז אוקטובר 2023 איבדנו שני ילדים בנסיבות מורכבות. אני חושבת שצריך הרצאה על \'שמירה על עצמנו\'. משהו בשעה — הצוות ממש עסוק.\"\n\nבמהלך השיחה מוסיפה: \"יש אצלנו אחות שמאז אוקטובר לא ממש חזרה להיות היא. אנחנו מסתדרים.\"\n\n[מנחה: CTS — לא אירוע בודד. שאל: כמה זמן? מה הציר? מה מנת הטראומה המצטברת?]",
+cues:["כמה זמן הצוות עובד בתנאים האלה? (שאלת CTS ראשונה)","מה כבר ניסיתם? מה לא עבד?","מה מוגדר כהצלחה בעוד שלושה חודשים?","מי הממונה? מה התקציב?"],
+steps:[
+{n:1,t:"3 דק׳",label:"קריאה ותפקידים",desc:"נציג א = ד\"ר מירב. נציג ב = מנהל הפרויקט. קראו את הפנייה. נציג ב: רשמו 3 שאלות מ-6 קטגוריות האבחון לפני שמציעים כלום."},
+{n:2,t:"8 דק׳",label:"שיחת אבחון — 6 קטגוריות",desc:"נציג ב מנהל שיחה לפי 6 הקטגוריות: רקע/צורך, אוכלוסייה, טראומה וחשיפה (כמה זמן?), ארגון ומשאבים, מדידה, מוכנות. נציג א מוסיף ספונטנית על האחות."},
+{n:3,t:"5 דק׳",label:"מיפוי לפי מטריצה",desc:"נציג ב: לפי המטריצה — מה המסלול? (חירום פעיל/עיבוד). מוצרי קואליציה: שיחת משאבי\"ם + מעש\"ה לצוות? הפניה למרכז חוסן לאחות? מה מגבלות \'הרצאה\' לפי הקטלוג?"},
+{n:4,t:"5 דק׳",label:"הצעת פורמט ומוצר",desc:"נציג ב מציע: לצוות — שיח קבוצתי מעבד (90 דק׳, מנחה מוסמך). לאחות — שיחת הכוונה במרכז החוסן. נציג ב מסביר ההבדל בין הרצאה/שיח מעבד/הכשרה לפי הקטלוג."},
+{n:5,t:"4 דק׳",label:"מדידה וסיכום",desc:"נציג ב: מה מוגדר כהצלחה? (Kirkpatrick 3: שינוי התנהגות). מה follow-up? מה הקואליציה מציעה שמטפל פרטי לא יכול?"}],
+discussion:["מה שאלת ה-CTS שהיינו צריכים לשאול ראשונה?","לפי המטריצה: אנשי טיפול רפואי → מה מוצרי הקואליציה?","מה ההבדל בין מה שמנהל פרויקט בקואליציה מציע לבין מטפל פרטי?","מה ההבדל המעשי בין הרצאה/שיח מעבד/הכשרה?","מה תכנית מדידה ריאלית לסיטואציה הזו?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "ציר קליני + ארגוני בחירום פעיל. סוג לקוח: אנשי טיפול רפואי (קבוצת סיכון גבוהה ל-CTS). מסלול: 'כרגע קורה' (חירום פעיל, 14+ חודשים) - לא 'לאחר האירוע'.\n\nמה משתנה מ-PTSD: בפרדיגמת PTSD שואלים 'מה קרה' ומציעים עיבוד חד-פעמי. בפרדיגמת CTS: הצוות לא ייצא מהחשיפה - אנחנו בונים כלים לתפקוד מתמשך לצד הטראומה."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'כמה זמן הצוות עובד בתנאים האלה?' - לא 'מה קרה?'. זו השאלה המרכזית ב-CTS.\n2. 'מה ה-אגב שציינת - ספרי לי יותר על האחות?' - ה'אגב' הוא לרוב הצורך האמיתי.\n3. 'מה ניסיתם עד היום? מה לא עבד?' - לא לחזור על כישלונות.\n4. 'מה השתנה בחודש האחרון?' - מה הציר שגרם לפנייה עכשיו?\n5. 'מה מוגדר כהצלחה בעיניך - בעוד שלושה חודשים?' - מדידה מראש."}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע וצורך: בית חולים ציבורי, יחידה בלחץ גבוה. הבקשה 'הרצאה' - הצורך: עיבוד + תמיכה שוטפת.\n2. אוכלוסייה: רופאים ואחיות עם 'שריון' רגשי מקצועי - קשה יותר לבקש עזרה.\n3. טראומה וחשיפה: 14+ חודשי CTS. חשיפה כפולה: מקצועית (מוות ילדים) + אישית (מלחמה).\n4. ארגון ומשאבים: ממשק בירוקרטי. מי הממונה? מה שעות פנויות? תמיכת הנהלה?\n5. מדידה: Kirkpatrick 3: שינוי התנהגות בשטח.\n6. מוכנות: האם הצוות יסכים לבוא? מה נעשה קודם?"}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "לצוות כולו:\n- שיח קבוצתי מעבד (90-120 דק', עד 12 איש, מנחה מוסמך) - לא הרצאה.\n- כלים להמשך: EmotionAid, מעש\"ה.\n- לא: הרצאה פלנרית - חשיפה לתוכן בלבד.\n\nלאחות (נפרד לחלוטין):\n- שיחת הכוונה במרכז חוסן - חינם.\n- הפניה לטיפול קליני: EMDR / SE.\n- שפה: 'יש קולגה שמכיר את מה שעוברת.'\n\nמה מנהל הפרויקט לא עושה:\n- לא מנסה לטפל בעצמו.\n- לא מערב האחות בפרויקט הצוותי.\n- לא מציע הרצאה כי ביקשו."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. שאלת ה-CTS הראשונה: 'כמה זמן?' לפני 'מה קרה?' - שינוי פרדיגמה.\n2. לפי המטריצה לאנשי טיפול רפואי: שיח מעבד, מעש\"ה, EmotionAid, הפניה קלינית.\n3. מה מנהל פרויקט מציע שמטפל פרטי לא יכול: ממשק ארגוני, תשתית מרכזי חוסן, מארג מוצרים.\n4. הרצאה vs שיח מעבד: הרצאה=חשיפה לתוכן. שיח מעבד=עיבוד קבוצתי מובנה עם מנחה.\n5. מדידה ריאלית: K1 שביעות רצון + K3 שינוי התנהגות בשטח (follow-up 3 חודשים)."}, {"label": "הכוונה לפיתוח מתמשך", "text": "אל תסתפק בפגישה אחת:\n- 'תכנית אחזקה': מפגש עיבוד רבעוני לצוות (3-4 פעמים בשנה).\n- 'נציגי חוסן' בתוך הצוות: 1-2 אחיות/רופאים שיכשירו לזיהוי.\n- שאל: 'האם בית החולים מעוניין בתכנית ניהול CTS כוללת?' - הרחבה ליחידות נוספות.\n- פוטנציאל: שותפות עם מינהל הסיעוד / HR של בית החולים.\n- שנה שנייה: מצפן חוסן ארגוני לבית החולים, הכשרת מנהלים."}]},
+{id:2,p:0,axis:"ציר עיבוד לאחר אירוע",type:"בחירת פורמט — שיח מעבד לעומת הרצאה",title:"מנהל ביה\"ס מבקש הרצאה",client:"יוסי א׳, מנהל בית ספר יסודי, דרום הארץ",duration:"25–30 דק׳",difficulty:"בינוני-קל",
+intro:"הסימולציה מתמקדת בבחירת פורמט מדויק לפי הקטלוג — לא כל בקשה ל\'הרצאה\' באמת הרצאה. 3 שבועות לאחר אירוע = עדיין \'במהלך\' בהקשר CTS של שנת 2025-2026. נציג ב לומד להבחין בין 5 סוגי פעילויות ולהציע הפורמט הנכון.",
+goals:["לזהות הפורמט המתאים מהקטלוג: הרצאה/שיח מעבד/סדנה","לשאול שאלות CTS: כמה זמן הצוות תחת עומס?","לבנות הצעה גמישה: פורמט + משך + מנחה","להסביר ללקוח ההבדל בין פורמטים בשפה פשוטה"],
+caseText:"יוסי מתקשר:\n\n\"שלום, אנחנו זקוקים לסיוע. לפני שלושה שבועות נפטר אצלנו תלמיד בכיתה ד׳. המורים לא ישנים, הורים מתקשרים כל יום. אני רוצה הרצאה על אובדן ושכול — שעה-שעתיים, כל הצוות ביחד. אפשר?\"\n\n[מנחה: 3 שבועות על רקע CTS של 2025-2026. כמה זמן הצוות תחת לחץ כולל?]",
+cues:["מה מצב הצוות מהשנה האחרונה — לפני האירוע הזה? (שאלת CTS)","מה כבר נעשה בשלושה שבועות שעברו?","מי הכי מושפע — מורי הכיתה או כלל הצוות?","מה \'הצלחה\' לדעתך — בעוד חודש?"],
+steps:[
+{n:1,t:"2 דק׳",label:"קריאה ותפקידים",desc:"נציג א = יוסי. נציג ב = מנהל הפרויקט. קראו. נציג ב: איזה פורמט מהקטלוג מתאים? מה מגבלות \'הרצאה\' לפי הגדרת הקטלוג?"},
+{n:2,t:"7 דק׳",label:"אבחון CTS ו-6 קטגוריות",desc:"נציג ב שואל: ציר זמן הצוות מאוקטובר 2023 עד 2026. מה כבר נעשה? מי מנחה? מה מצב ההורים? מה ציפיות?"},
+{n:3,t:"5 דק׳",label:"הצגת פורמטים ובחירה",desc:"נציג ב מסביר לנציג א: הרצאה = חשיפה לתוכן (45-90 דק׳, אולם גדול). שיח מעבד = עיבוד קבוצתי מובנה עם מנחה (90-120 דק׳, עד 25 איש). מה ההבדל בתוצאה?"},
+{n:4,t:"5 דק׳",label:"הצעה מותאמת",desc:"נציג ב מציע: שיח קבוצתי מעבד לצוות (120 דק׳) + מפגש נפרד קצר למורי הכיתה. אופציה: פעילות מיודעת-טראומה לאחר מכן."},
+{n:5,t:"6 דק׳",label:"מדידה ורפלקציה",desc:"נציג ב: מה הלקוח ביקש ומה הוצע? איך מסבירים ללקוח ה\'לא\' לבקשה המקורית? מה מדידה Kirkpatrick 1+2 לפגישה?"}],
+discussion:["מה ההבדל המעשי בין 5 פורמטי הפעילות — מתי כל אחד?","איך CTS הכולל של 2025-2026 משפיע על הבחירה?","מה מוצרי הקואליציה המתאימים לבית ספר בשנת 2026?","מה עושים כשהלקוח מתעקש על \'הרצאה\' ואנו יודעים שצריך משהו אחר?","כיצד מתכננים מדידה מראש — לא אחרי?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "מחנכים + אירוע ספציפי על רקע CTS מתמשך. מסלול: 'לאחר האירוע' (3 שבועות) + 'כרגע קורה' (CTS שנים). לא PTSD חד-אירועי.\n\nטעות נפוצה: לטפל בזה כ-PTSD חד-אירועי. הטיפול חייב להתייחס לשתי השכבות - האירוע הספציפי + ה-CTS הכולל."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'מה מצב הצוות מהשנה האחרונה - לפני האירוע הזה ספציפית?' - לחשוף את ה-CTS הרקע.\n2. 'מה כבר נעשה בשלושה שבועות שעברו?' - לא לחזור על מה שנכשל.\n3. 'מי הכי מושפע - מורי הכיתה לעומת כלל הצוות?' - הפרדת צרכים.\n4. 'מה ציפיית ההצלחה שלך - מה יהיה שונה לאחר הפגישה?' - מדידה מראש.\n5. 'מה ההורים מצפים? מה הילדים צריכים?' - גבולות תפקיד."}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע: בית ספר דרום, שנות CTS. בקשה: הרצאה. צורך: עיבוד.\n2. אוכלוסייה: מורים + ילדים + הורים - כל קבוצה צורך אחר.\n3. טראומה: 3 שבועות מהאירוע + שנות CTS רקע.\n4. ארגון: פסיכולוג חינוכי? יועצת? תקציב? שעות פנויות?\n5. מדידה: K1 + follow-up: מורים מרגישים מסוגלים לחזור לשגרה?\n6. מוכנות: יוסי מדבר בשם כולם - מה הצוות אמר?"}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "לצוות כולו (שלב א):\n- שיח קבוצתי מעבד - 120 דק', מנחה מוסמך, עד 25 איש.\n- מה מאפשר: מרחב עיבוד מובנה.\n\nלמורי הכיתה (שלב ב - נפרד):\n- מפגש ממוקד נפרד - 60-90 דק'.\n- ייתכן ליווי אישי ל-2-3 מורים בסיכון.\n\nלמשך ארוך יותר:\n- פעילות מיודעת-טראומה לצוות.\n- ייעוץ ליוסי עצמו (מנהל שמחזיק הכל = לרוב לא מקבל תמיכה)."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. 5 פורמטי פעילות: הרצאה=חשיפה. שיח מעבד=עיבוד קבוצתי. סדנה=תרגול מיומנות. הכשרה=פיתוח לאורך זמן. ODT=תהליך ארגוני.\n2. CTS הכולל: אם הצוות ב-3 שנות CTS, עיבוד אחד לאירוע ספציפי לא מספיק.\n3. מוצרים לבית ספר 2026: שיח מעבד, פעילות מיודעת-טראומה, נאמני חוסן.\n4. כשמתעקשים על 'הרצאה': 'מה ההרצאה אמורה לפתור?' - לעזור לזהות שצריך עיבוד.\n5. מדידה מראש: לבקש מיוסי לשאול מורים לפני - 'מה הם הכי צריכים כרגע?'"}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי שיח מעבד מוצלח:\n- 'תכנית חוסן בית ספרי': שיח מעבד + 2 מפגשי נאמני חוסן + ליווי ליוסי.\n- 'האם יש בתי ספר נוספים באזור?' - הרחבה לרשת.\n- ייעוץ ליוסי עצמו (מנהל = מפתח להטמעה).\n- פוטנציאל: תכנית מחוזית (מחבר לסימולציה 5 - נאמני חוסן ב-30 בתי ספר)."}]},
+{id:3,p:2,axis:"ציר חוסן קהילתי",type:"תכנית חוסן קהילתית — CTS מתמשך",title:"קהילה בצפון מתפרקת מבפנים",client:"ג׳ומאנה ח׳, ראש מועצה אזורית, גבול הצפון",duration:"30–35 דק׳",difficulty:"מורכב",
+intro:"הסימולציה מדמה CTS קהילתי קלאסי — 2.5 שנות חירום, אין \'לפני/אחרי\'. נציג ב לומד לבצע מיפוי רב-שכבתי, לבחור מוצרי קואליציה לחירום מתמשך (שגרירי/מובילי חוסן, מצפן), ולבנות תכנית שלבית עם מדידה.",
+goals:["לאבחן קהילה לפי 6 קטגוריות בהקשר CTS מתמשך","לבחור מוצרי קואליציה: שגרירי חוסן, מובילי חוסן, מצפן, תיק חירום","לתכנן שלבית: מה ראשון? מה מקביל?","להבין מה קואליציה מציעה שרשות לא יכולה לבנות לבד"],
+caseText:"ג׳ומאנה כותבת (ינואר 2026):\n\n\"אנחנו ב-2.5 שנות חירום. 40% מהתושבים עדיין מפונים, 60% חזרו. בין החוזרים — מבוגרים שחיים לבד, ילדים שלא חזרו לשגרה, ומתנדבים שקורסים. יש לנו בניין ריק שאפשר להפוך למרכז חוסן. מה אתם מציעים?\"\n\n[מנחה: CTS קלאסי. שאל: מה מנת הטראומה המצטברת? מה הנכסים הקיימים?]",
+cues:["כמה זמן בחירום? מה השתנה בחודשים האחרונים? (ציר CTS)","מה כבר יש — מתנדבים, צח\"י, מנהיגים פנימיים?","מה מוגדר כהצלחה בעוד שנה?","מי הממונה? מה התקציב?"],
+steps:[
+{n:1,t:"3 דק׳",label:"קריאה + מיפוי",desc:"נציג א = ג׳ומאנה. נציג ב = מנהל הפרויקט. קראו. נציג ב: מה ה-CTS? מה שלב הלקוח לפי מטריצה — חירום פעיל + עיבוד בו-זמנית?"},
+{n:2,t:"10 דק׳",label:"6 קטגוריות אבחון",desc:"נציג ב שואל: כמה זמן חשיפה? מי מנהיגים פנימיים? מה כבר נכשל? מה ציפיית תוצאות? נציג א מוסיפה פרטים."},
+{n:3,t:"7 דק׳",label:"תכנית מוצרים שלבית",desc:"נציג ב: פאזה א — שגרירי חוסן (16 חברי קהילה, 6 מפגשים). פאזה ב — מצפן חוסן לרשות + הכשרת מרכז חוסן. פאזה ג — מובילי חוסן. מה גש\"ר מאח\"ד יכול לתת לצוותי מתנדבים?"},
+{n:4,t:"5 דק׳",label:"ציפיות + מדידה",desc:"נציג ב: לוח זמנים ריאלי. מה הקואליציה עושה ומה הרשות מספקת. מה נמדד? מה follow-up ב-3 ו-6 חודשים?"},
+{n:5,t:"5 דק׳",label:"רפלקציה ארגונית",desc:"מה ייחודי בהצעת הקואליציה לעומת יועץ חיצוני? מה \'מצפן חוסן\' מאפשר שאין לרשות?"}],
+discussion:["כיצד פרדיגמת CTS שינתה את ההצעה לעומת פרדיגמת PTSD?","מה ההבדל בין \'שגרירי חוסן\' ל\'מובילי חוסן\' — ומתי כל אחד?","מה יש לקואליציה שרשות מקומית לא יכולה לבנות לבד?","איך מתכננים מדידה Kirkpatrick לתכנית קהילתית שלבית?","מה עושים כשהתקציב לא מספיק לכל הפאזות?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "קהילה + רשות מקומית + CTS מתמשך 2.5 שנים. 'כרגע קורה' + עיבוד בו-זמנית. לא תכנית PTSD לינארית.\n\nבפרדיגמת PTSD: תכנית חד-פעמית 'ריפוי'. בפרדיגמת CTS: מנגנוני תמיכה מתמשכים - שגרירים + מוביל + מרכז - לחיים עם טראומה מתמשכת."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'מה מנת הטראומה המצטברת - מה השתנה ב-6 חודשים האחרונים לעומת לפני שנה?'\n2. 'מה הנכסים הקיימים? מתנדבים? מנהיגי קהילה פנימיים?'\n3. 'מה כבר ניסיתם - מה עבד ומה לא?' - לא לחזור על כישלונות.\n4. 'מה מוגדר כהצלחה בעוד שנה? שנתיים?' - לוח זמנים ריאלי.\n5. 'מי הממונה? מה תקציב? מה ציפיות המועצה?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע: קהילת ספר, 40% מפונים, 60% חזרו. קרע חברתי.\n2. אוכלוסייה: הטרוגנית - מפונים/חוזרים/מבוגרים/ילדים/מתנדבים שחוקים.\n3. חשיפה: 2.5 שנים = CTS קלאסי. מתנדבים = CTS משני.\n4. ארגון: מועצה = לרוב תקציב + בניין ריק. מי הממונה? Capacity?\n5. מדידה: מה 'הצלחה' בעוד שנה? תושבים חוזרים? מרכז פעיל?\n6. מוכנות: מה כבר ניסו? לא לחזור על מה שנכשל."}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "פאזה א (1-3 חודשים):\n- שגרירי חוסן: 12-16 חברי קהילה, 6 מפגשים x 3 שעות.\n- גש\"ר מאח\"ד לצוותי מתנדבים (שחיקה = מסלול נפרד).\n\nפאזה ב (4-6 חודשים):\n- מצפן חוסן לרשות: 4-6 מפגשים עם הנהגה.\n- הכשרת מובילי חוסן (שכבה שנייה).\n\nפאזה ג (7-12 חודשים):\n- מרכז חוסן קהילתי פעיל (בבניין הריק).\n- תכנית לילדים ולמשפחות.\n\nמה הקואליציה נותנת שרשות לא יכולה: מקצועיות ניטרלית + רשת שותפים + ידע CTS."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. CTS vs PTSD בתכנון: PTSD=חד-פעמי 'ריפוי'. CTS=מנגנוני תמיכה מתמשכים.\n2. שגרירים vs מובילים: שגרירים=הכשרה בסיסית, 6 מפגשים, מגיעים לשכנים. מובילים=הכשרה מעמיקה, מנחי פעילויות.\n3. מה הקואליציה נותנת: ניטרליות + מקצועיות CTS + מארג מוצרים + ידע לא-מקומי.\n4. מדידה Kirkpatrick: K1=שביעות רצון. K2=ידע. K3=שגרירים פעילים? K4=לכידות קהילתית.\n5. תקציב לא מספיק: תיעדוף פאזה א, הצעה מדורגת, חיפוש מימון (משרד ביטחון, קרנות)."}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי הצלחת פאזה א:\n- מרכז חוסן קהילתי מנוהל ע\"י הקואליציה - 1-3 שנים.\n- תכנית ילדים ונוער (נפרדת).\n- שותפות עם מחוז חינוך (חיבור לסימולציה 5).\n- פוטנציאל: מודל לקהילות צפון נוספות - רפליקציה מערכתית."}]},
+{id:4,p:3,axis:"ציר חוסן ארגוני",type:"מצפן חוסן + שימור צוות",title:"חברת הייטק: הצלחה מול אשמה",client:"נועה ב׳, מנהלת HR, חברת הייטק 500 עובדים",duration:"25–30 דק׳",difficulty:"מורכב",
+intro:"ארגון שבו ה-CTS מתבטא דרך ציר \'נוכח/נפקד\'. 30% מגויסים = שחיקה משנית בשאר. נציג ב לומד לאבחן ארגון לפי מצפן חוסן, להציע מוצרי הציר הארגוני ולהבדיל בין פורמטי ההתערבות.",
+goals:["לזהות CTS ארגוני: נוכח/נפקד, שחיקה משנית","לאבחן לפי מצפן חוסן: היכן הארגון?","לבחור מוצרי קואליציה: מצפן, שימור צוות, ייעוץ למנהלים","להבדיל: עיבוד / ייעוץ ארגוני / הכשרה"],
+caseText:"נועה פונה:\n\n\"אנחנו חברה שגדלה במלחמה. 30% מהעובדים היו במילואים, השאר כיסו אותם, ויש אווירה של \'אי-אפשר לתלונן\'. מנהלי הביניים שלנו שבורים.\"\n\nבהמשך: \"יש לי גם עובדת שאיבדה את אחיה. חזרה לאחר שלושה שבועות ולא יודעת מה לעשות איתה.\"\n\n[מנחה: CTS ארגוני, 2+ שנות מלחמה. מצפן חוסן: הארגון באיזה שלב?]",
+cues:["כמה זמן הארגון בחשיפה? מה השתנה לאחרונה? (ציר CTS)","מה יש לארגון — HR, נאמני חוסן, הדרכות?","מה מצב ההנהלה הבכירה — האם תומכת?","מה מוגדר כהצלחה בעוד חצי שנה?"],
+steps:[
+{n:1,t:"3 דק׳",label:"קריאה + מיפוי CTS",desc:"נציג א = נועה. נציג ב = מנהל הפרויקט. קראו. נציג ב: מה ה-CTS הארגוני? היכן הארגון במצפן חוסן?"},
+{n:2,t:"8 דק׳",label:"אבחון 6-קטגוריות",desc:"נציג ב שואל: מה משאבי HR? מה מדיניות מילואים? מה עומסי מנהלי ביניים? נציג א מוסיפה על העובדת האבלה."},
+{n:3,t:"5 דק׳",label:"מיפוי מוצרים + הפרדה",desc:"נציג ב: מנהלים+ארגון → מצפן חוסן + שימור צוות + ייעוץ למנהלים. לעובדת האבלה: הפניה למרכז חוסן — נפרד מהפרויקט הארגוני. למה ההפרדה חשובה?"},
+{n:4,t:"5 דק׳",label:"הצעה שלבית",desc:"נציג ב: פאזה א — מצפן חוסן (4-6 מפגשים). פאזה ב — שימור צוות + הכשרת מנהלי ביניים. מה הקואליציה לא עושה."},
+{n:5,t:"4 דק׳",label:"רפלקציה ארגונית",desc:"מה מצפן חוסן מאפשר שנועה אין לה כלים לו? מה גבולות הקואליציה בארגון עסקי?"}],
+discussion:["מה ה-CTS הארגוני — ואיך שונה מ-PTSD?","מה המטריצה אומרת על מוצרי קואליציה למנהלים?","מה גבולות הקואליציה בארגון עסקי?","כיצד \'הצלחה\' יכולה להסתיר קריסה פנימית?","מה עושים עם העובדת האבלה — ומה הקשר לפרויקט הארגוני?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "ארגון עסקי + CTS ארגוני (ציר נוכח/נפקד). 'כרגע קורה'. 30% מגויסים = שחיקה משנית ב-70%.\n\nמה מייחד: 'הצלחה' ארגונית (גדילה, אפס פיטורים) מסתירה קריסה פנימית - דינמיקה אופיינית ל-CTS ארגוני. להכיר בה ולא לאמץ שפת 'הצלחה'."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'כמה זמן הארגון בחשיפה - ומה השתנה ב-3 חודשים האחרונים?'\n2. 'מה יחס CEO/CFO לנושא? האם יתמכו?'\n3. 'מה מצב 30% שחזרו ממילואים - קיבלו מענה? איך ה-שובה?'\n4. 'מה קורה עם הצוות שנשאר - שאלות על עזיבה?'\n5. 'מה הצלחה בעוד חצי שנה - מה ישתנה?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע: חברת הייטק שגדלה במלחמה. 'לא יכולים להתלונן' = תרבות הדחקה.\n2. אוכלוסייה: מנהלי ביניים שחוקים + עובדים שכיסו + מגויסים שחזרו.\n3. חשיפה: 2+ שנות CTS ארגוני. ציר 'נוכח/נפקד' = חשיפה כפולה.\n4. ארגון: HR קיים - מה כוחו? מה מדיניות מילואים?\n5. מדידה: ProQOL? מדד שחיקה? שמירת עובדים.\n6. מוכנות: האם הנהלה מוכנה לשמוע? מה אג'נדת הדירקטוריון?"}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "פאזה א - מצפן חוסן ארגוני (4-6 מפגשים):\n- אבחון מעמיק. תוצר: מפת חוסן ארגונית + המלצות.\n\nפאזה ב - שימור צוות + מנהלים (3 מפגשים):\n- מנהלי ביניים: הכשרה ב-CTS, כלים לזיהוי עובדים בסיכון.\n\nפאזה ג (אם יש אמון):\n- קבוצות תמיכה למגויסים שחזרו.\n- נציגי חוסן פנימיים (HR-based).\n\nלעובדת האבלה (נפרד לחלוטין):\n- 'יש מרכז חוסן שמכיר בדיוק את המצב - לא פסיכולוג חברה.'\n- הפניה אישית - לא כחלק מהפרויקט הארגוני."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. CTS ארגוני vs PTSD: PTSD=עובד אחד, אירוע בודד. CTS ארגוני=כלל הארגון, 2+ שנים.\n2. המטריצה: ארגון עסקי + מנהלים = מצפן חוסן + שימור צוות + ייעוץ מנהלים.\n3. גבולות: הקואליציה לא מחליפה HR, לא עוסקת בתגמולים.\n4. הצלחה מסתירה קריסה: ארגון שמרוויח = עובדים שעובדים יותר = שחיקה מוגברת.\n5. עובדת האבלה: לא חלק מהפרויקט. 'הפניה שקטה' = לא דרך HR."}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי מצפן + שימור:\n- 'תכנית חוסן ארגונית שנתית' - ליווי שוטף, 4 פגישות מנהלים בשנה.\n- 'האם יש חברות שותפות שגם הן בסיטואציה?' - הרחבת מעגל.\n- הצגה לדירקטוריון + כנס HR - מרחיב לארגונים נוספים.\n- שנה שנייה: 'נציגי חוסן' פנימיים - הארגון עצמאי יותר."}]},
+{id:5,p:0,axis:"תכניות מערכתיות",type:"נאמני ומובילי חוסן — מכפילים",title:"מחוז חינוך רוצה להכשיר מורים",client:"ד\"ר לימור ד׳, ממונה פסיכולוגים, מחוז חינוך",duration:"30–35 דק׳",difficulty:"גבוה",
+intro:"הסימולציה מתמקדת בתכנית \'מובילי/נאמני חוסן\'. נציג ב לומד לתכנן שרשרת מכפילים, לזהות CTS כפול (ילדים + מורים), לקבוע גבולות תפקיד ולבנות מדידה מראש.",
+goals:["להכיר את מוצר \'מובילי/נאמני חוסן\' של הקואליציה","לזהות CTS כפול: ילדים + מורים עצמם","לתכנן שרשרת: הכשרה → שטח → הדרכה מתמשכת","להגדיר גבולות תפקיד ולבנות מדידה"],
+caseText:"ד\"ר לימור פונה:\n\n\"יש לי 400 מורים ב-30 בתי ספר ורק 8 פסיכולוגים. המורים שואלים כל יום: \'מה עושים עם ילד שבוכה?\'. אני צריכה שתכשירו לי מורים לזהות ולהגיב.\"\n\n[מנחה: זוהי בדיוק תכנית \'נאמני/מובילי חוסן\'. CTS כפול: המורים עצמם תחת לחץ מתמשך מאוקטובר 2023.]",
+cues:["מה מצב המורים עצמם — כמה זמן הם תחת לחץ? (CTS כפול)","מה כבר קיים: פסיכולוגים חינוכיים, יועצות, תכניות?","מה \'הצלחה\' בסוף שנת 2026?","מה התקציב ולוח הזמנים?"],
+steps:[
+{n:1,t:"3 דק׳",label:"קריאה + מיפוי",desc:"נציג א = ד\"ר לימור. נציג ב = מנהל הפרויקט. קראו. נציג ב: מה מוצר הקואליציה? (נאמני/מובילי חוסן). מה ה-CTS הכפול?"},
+{n:2,t:"10 דק׳",label:"אבחון 6-קטגוריות",desc:"נציג ב שואל: מה מצב המורים עצמם? מה כבר מוכשר? מה לוח הזמנים? מה \'מוכנות לחירום\' — האם יש פרוטוקול?"},
+{n:3,t:"7 דק׳",label:"תכנון שרשרת ההכשרה",desc:"נציג ב: נאמני חוסן (בית ספרי) = 4 מפגשים × 4 שעות + ליווי. מה מורה-מכפיל עושה: זיהוי + תמיכה ראשונית + הפניה. מה אסור: טיפול קליני, ניהול משברים קשים."},
+{n:4,t:"5 דק׳",label:"מדידה ולוח זמנים",desc:"נציג ב: מדידה לפני — pre/post ידע מורים. follow-up 3 חודשים: האם השתמשו? מה אחריות המחוז (שחרור שעות)?"},
+{n:5,t:"5 דק׳",label:"רפלקציה ארגונית",desc:"מה ייחודי ב\'נאמני חוסן\' לעומת \'הכשרת מורים\' רגילה? מה הסיכונים ואיך ממתנים?"}],
+discussion:["מה ייחודי ב\'מובילי/נאמני חוסן\' — מה שאין בהכשרה רגילה?","כיצד CTS הכפול של מורים משפיע על תכנון ההכשרה?","מה גבולות תפקיד מורה-מכפיל — ואיך מסבירים?","כיצד מתכננים מדידה Kirkpatrick לתכנית מכפילים?","מה עושים כשמנחה המחוז רוצה \'הרצאה אחת\'?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "מחוז חינוך + CTS כפול + תכנית מכפילים. סוג לקוח: מחוז חינוך = שותפות מערכתית.\n\nמוצר מדויק: 'נאמני/מובילי חוסן' - תכנית הדגל.\nCTS כפול: ילדים בחשיפה + מורים בחשיפה כפולה (דרך ילדים + סביבה אישית).\n\nמ-PTSD: הכשרה 'אחרי אירוע'. מ-CTS: מנגנון תמיכה מתמשך - מורה כ'מזהה + מפנה'."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'מה מצב המורים עצמם - כמה זמן הם תחת לחץ, לא רק הילדים?'\n2. 'מה כבר קיים: פסיכולוגים, יועצות, הכשרות קודמות?'\n3. 'מה הצלחה בסוף 2026 - מה ישתנה?'\n4. 'מה אחריות המחוז (שחרור שעות)? מה אחריות ההנהלה?'\n5. 'מה גבולות תפקיד שהמורים מוכנים לקבל?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע: 400 מורים, 30 בתי ספר, 8 פסיכולוגים = יחס 50:1 (מציאות שדה).\n2. אוכלוסייה: מורים עם CTS עצמם.\n3. חשיפה: CTS כפול - אישי + מקצועי.\n4. ארגון: מחוז = תקציב, פסיכולוגים. מה לוח הזמנים?\n5. מדידה: pre/post ידע + follow-up 3 חודשים.\n6. מוכנות: האם בתי הספר יסכימו? מנהלי בתי הספר?"}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "נאמני חוסן בית-ספריים (Tier 1):\n- 4 מפגשים x 4 שעות, 15-20 מורים פר בית ספר.\n- תוכן: זיהוי CTS + כלים לתמיכה ראשונית + הפניה.\n- ליווי: מפגש חודשי x 6 חודשים.\n\nמובילי חוסן מחוזיים (Tier 2 - אם יש תקציב):\n- 6 מפגשים x 7 שעות, 10-15 מורים מובחרים.\n- תפקיד: מדריך נאמנים + מנחה פעילויות.\n\nמדידה:\n- pre/post: ידע + מיומנות.\n- follow-up 3 חודשים: 'האם השתמשתם?'\n- follow-up 6 חודשים: ראיון מדגם."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. ייחוד 'נאמני חוסן': לא הכשרת מטפלים - 'מורה-מכפיל' = הראה לי איפה הדלת.\n2. CTS כפול של מורים: מורה שחוק לא יכול לשמש כנאמן - חייבים 'שמירה על השומרים'.\n3. גבולות תפקיד: נאמן = זיהוי + תמיכה ראשונית + הפניה. לא: עיבוד טראומה, ניהול משברים.\n4. מדידה Kirkpatrick: K1=שביעות רצון. K2=ידע. K3=שימוש בפועל. K4=שינוי במצב הילדים.\n5. כשרוצים 'הרצאה אחת': 'כמה שווים 30 בתי ספר עם מנגנון פעיל?'"}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי שנת נאמנים:\n- 'פלטפורמת חינוך חוסן מחוזית' - מנגנון קבוע, לא פרויקט חד-פעמי.\n- 'האם המחוז מעוניין להרחיב ל-100 בתי ספר?' - הרחבה מערכתית.\n- פוטנציאל: שותפות עם משרד החינוך ברמה ארצית.\n- הכשרת 'מדריכי נאמנים' - מורים שמכשירים מורים אחרים (Tier 3)."}]},
+{id:6,p:1,axis:"הרצאות מפתח",type:"פיתוח סילבוס הרצאה — 5 שלבים",title:"כנס מקצועי מבקש מרצה",client:"שירי א׳, מנהלת כנס ארגון עובדי סוציאליים",duration:"20–25 דק׳",difficulty:"בינוני",
+intro:"הסימולציה מתמקדת בבניית הרצאה לקהל שחוק — אוכלוסיית CTS משנית (תשישות חמלה). נציג ב לומד לפתח סילבוס לפי 5 שלבי פיתוח תוכן, לבנות מסר ברור ולשמור על קהל מוגן.",
+goals:["לפתח סילבוס הרצאה לפי 5 שלבי פיתוח תוכן","לזהות CTS משני בקהל: תשישות חמלה","לבנות מסר ברור שמותאם לקהל מוגן","לדעת מתי הרצאה מתאימה ומתי לא"],
+caseText:"שירי פונה (לקראת כנס אפריל 2026):\n\n\"אנחנו מארגנים כנס ל-200 עו\"סים. רובם עובדים כל היום עם אנשים שנפגעו. הם ממש שחוקים. אנחנו רוצים הרצאה שנותנת להם \'ראיה גבוהה\' על מה שעובר עליהם. שעה וחצי.\"\n\nשאלה: \"האם אפשר להכניס גם \'כלים פרקטיים\'?\"\n\n[מנחה: 200 עו\"סים = CTS משני. \'ראיה גבוהה\' = מסגרת תיאורטית. מה פורמט הרצאה לפי הקטלוג?]",
+cues:["מה מצב עו\"סים אלה — כמה זמן עובדים בתנאים האלה? (CTS שלהם)","מה \'ראיה גבוהה\' אומרת להם — מה הם מצפים לקחת?","האם יש קבוצות קטנות בכנס? (לזהות אפשרות להוסיף סדנה)","מה \'הצלחה\' של ההרצאה — איזה שינוי?"],
+steps:[
+{n:1,t:"2 דק׳",label:"קריאה + מיפוי",desc:"נציג א = שירי. נציג ב = מנהל הפרויקט. קראו. נציג ב: מה ה-CTS של 200 עו\"סים? מה מגבלות פורמט הרצאה לפי הקטלוג?"},
+{n:2,t:"6 דק׳",label:"אבחון קהל + צרכים",desc:"נציג ב שואל: מה מצב העו\"סים? מה כבר קיבלו? מה ציפיות? נציג א מוסיפה בקשת \'כלים פרקטיים\'."},
+{n:3,t:"5 דק׳",label:"בניית סילבוס 5-שלבים",desc:"נציג ב: (1) הבנת הצורך ✓. (2) מסגרת: מטרה = ראיה גבוהה על CTS ותשישות חמלה. (3) נושאים: CTS + סימני שחיקה + 3 כלים. (4) חומרים: מצגת + כרטיס כיס. (5) איכות: מו\"פ."},
+{n:4,t:"6 דק׳",label:"מה כן ומה לא",desc:"נציג ב: הרצאה = חשיפה, לא מיומנות. \'כלים פרקטיים\' בהרצאה = סכנה לפתיחת תהליכים ללא הכלה. חלופה: אם רוצים כלים — להוסיף סדנת 90 דק׳ עם קבוצות קטנות."},
+{n:5,t:"6 דק׳",label:"רפלקציה ארגונית",desc:"מה שלב 5 — אישור מו\"פ — אומר על הרצאה זו? מה אחריות הקואליציה כלפי קהל מוגן?"}],
+discussion:["מה ההבדל בין הרצאה/סדנה/הכשרה — ומתי הרצאה מספיקה?","כיצד CTS משני (תשישות חמלה) משפיע על תכנון ההרצאה?","מה שלבי פיתוח תוכן שביצענו כאן — ומה דילגנו?","מה אחריות הקואליציה כשהכנס \'מטפל\' בציבור מוגן?","מה מדידה Kirkpatrick 1-2 להרצאה כזו?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "200 עו\"סים = CTS משני (תשישות חמלה). הרצאה = פורמט מתאים כ'טעימה' בלבד.\n\nמה מוסיף CTS: 200 עו\"סים = קהל שהוא עצמו בסיכון. 'ראיה גבוהה' = בקשה לגיטימית אך לא מספיקה לבד."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'מה מצב עו\"סים - כמה זמן עובדים בתנאים האלה? האם יש נתוני שחיקה?'\n2. 'מה ראיה גבוהה אומרת להם - מה הם מצפים לקחת?'\n3. 'האם יש קבוצות קטנות בכנס - יש אפשרות לסדנה מקבילה?'\n4. 'מה 'הצלחה' - מה ישתנה לאחר ההרצאה?'\n5. 'מה אירגנתם קודם בנושא? מה עבד?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע: כנס שנתי ל-200 עו\"סים. 'ראיה גבוהה' = רצון לבסס תיאוריה.\n2. אוכלוסייה: עו\"סים מנוסים עם 'שריון מקצועי' - לא יבקשו עזרה בפומבי.\n3. חשיפה: 2+ שנות CTS משני + שחיקה.\n4. ארגון: ארגון עו\"סים = מסגרת מקצועית. מה ציפייה מהכנס?\n5. מדידה: K1 (NPS) + K2 (ידע).\n6. מוכנות: קהל עם אגו מקצועי - 'אני יודע' לעתים חסום שינוי."}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "ההרצאה עצמה (90-120 דק'):\n- מסגרת CTS + תשישות חמלה + 3 כלים (בזהירות).\n- כרטיס כיס: '7 סימני תשישות חמלה'.\n- Q&A מובנה: 20 דק' - שאלות כלליות, לא אישיות.\n\nמה להציע בנוסף:\n- סדנת 90 דק' בקבוצות קטנות (10-15 איש) לכלים פרקטיים.\n- שאלון pre-survey לפני הכנס.\n\nמה לא בהרצאה:\n- כלים מצריכי פתיחת תהליכים אישיים = לסדנה.\n- שאלות אישיות מהקהל."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. הרצאה vs סדנה vs הכשרה: הרצאה=חשיפה. סדנה=תרגול בקבוצה קטנה. הכשרה=פיתוח מיומנות לאורך זמן.\n2. CTS משני בקהל: קהל שחוק = כלים קשים לספיגה. 'ראיה גבוהה' תחילה.\n3. שלבי פיתוח תוכן: 1.הבנה 2.מטרה 3.תוכן 4.חומרים 5.אישור מו\"פ.\n4. אחריות כלפי קהל מוגן: לא 'לפתוח' ולהשאיר פתוח.\n5. מדידה: K1=NPS. K2=ידע. K3 (כנס הבא): האם השתמשו?"}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי הרצאה מוצלחת:\n- 'תכנית שנתית לחוסן אנשי מקצוע' - 4 מפגשים שנתיים.\n- 'האם הארגון מעוניין להכשיר נציגי חוסן ברשתות?' - Tier 2.\n- שותפות קבועה עם ארגון העו\"סים - עמוד מוביל בכנס השנתי."}]},
+{id:7,p:2,axis:"ציר חוסן ארגוני",type:"מצפן חוסן — ארגון שמסייע לאחרים",title:"מי דואג לדואגים?",client:"ד\"ר רחל כ׳, מנכ\"לית עמותה לסיוע לעקורי עוטף עזה",duration:"30–35 דק׳",difficulty:"גבוה",
+intro:"ארגון עם CTS משנית + הכחשה ארגונית. נציג ב לומד להציע מצפן חוסן + שימור צוות, לעבוד עם לקוח מגיב בהגנה, ולתכנן תכנית אחזקה ממוקדת-CTS.",
+goals:["לזהות CTS משנית (תשישות חמלה) בארגון","לתכנן תכנית שימור צוות לפי הקטלוג","להציע מצפן חוסן ארגוני כנקודת פתיחה","לעבוד עם לקוח מכחיש — אסטרטגיות שכנוע"],
+caseText:"ד\"ר רחל מתקשרת (ינואר 2026):\n\n\"אנחנו עמותה של 60 עובדים שסייעה ל-4,000 עקורים. הצוות שלנו מקצועי ומנוסה. הם בסדר. אבל הדירקטוריון מבקש שנעשה \'משהו\'. אולי יום גיבוש?\"\n\nאגב: \"אחד המנהלים לא בא לעבודה שלושה ימים ואמר שהוא \'עייף\'.\"\n\n[מנחה: CTS משנית. \'גיבוש\' ≠ שימור צוות. שאל: מה מצפן חוסן?]",
+cues:["כמה זמן הצוות בחשיפה? מה קרה בחודשים האחרונים? (ציר CTS)","מה עושה הארגון לשמר עצמו כיום?","מה הדירקטוריון מגדיר כ\'משהו\'? מה הציפייה?","מה גורם לד\"ר רחל לומר \'הם בסדר\' כשיש מנהל שלא בא?"],
+steps:[
+{n:1,t:"3 דק׳",label:"קריאה + זיהוי CTS",desc:"נציג א = ד\"ר רחל. נציג ב = מנהל הפרויקט. קראו. נציג ב: מה ה-CTS המשני? היכן הארגון במצפן חוסן? מה \'גיבוש\' לעומת \'שימור צוות\'?"},
+{n:2,t:"8 דק׳",label:"אבחון + שאלת ה\'עייפות\'",desc:"נציג ב שואל 6 קטגוריות. מגיע ל\'אגב\' של המנהל — שואל ישיר ובלי אשמה. נציג א מגלה: יש עוד שלושה \'עייפים\'."},
+{n:3,t:"6 דק׳",label:"הצעה: מצפן + שימור",desc:"נציג ב: שלב א — מצפן חוסן ארגוני לאבחון (2 מפגשים). שלב ב — שימור צוות בחירום + הכשרת מנהלים. מה זה לא: לא \'יום גיבוש\'."},
+{n:4,t:"5 דק׳",label:"התמודדות עם הכחשה",desc:"נציג א: \'זה כבד מדי לצוות\'. נציג ב מגיב: לא מציע \'טיפול\', מציע \'אבחון\' (מצפן). ממסגר כמקצועי, לא רגשי. מה אסטרטגיות שכנוע?"},
+{n:5,t:"5 דק׳",label:"רפלקציה ארגונית",desc:"מה מצפן חוסן מאפשר בסיטואציה של הכחשה? מה עושים כשלקוח מגיב בהגנה?"}],
+discussion:["מה CTS משנית — ואיך מסבירים ללקוח ב-30 שניות?","מה \'מצפן חוסן ארגוני\' כנקודת פתיחה — למה עובד עם לקוח מגין?","מה ההבדל בין \'גיבוש\'/\'שיח מעבד\'/\'שימור צוות\' לפי הקטלוג?","כיצד עובדים עם לקוח שמכחיש אך יש עדות ברורה לצורך?","מה גבולות הקואליציה — מה לא עושים עם 60 עובדים?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "עמותת סיוע + CTS משני + הכחשה ארגונית. מסלול: 'כרגע קורה'. נקודת כניסה: מצפן חוסן (='אבחון', לא 'טיפול').\n\nמה מייחד: ארגון עם 'שריון' מקצועי כפול - 'אנחנו עוזרים לאחרים, לא צריכים עזרה.' הכחשה = מנגנון הגנה לגיטימי. לא להתמודד ישיר."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'כמה זמן הצוות בחשיפה - ומה השתנה ב-6 חודשים האחרונים?'\n2. 'המנהל שלא בא שלושה ימים - ספרי לי יותר. יש עוד כאלה?'\n3. 'מה הדירקטוריון מגדיר כ-משהו - מה הם מצפים לראות?'\n4. 'מה עושה הארגון כבר כיום לשמר הצוות?'\n5. 'מה גורם לך לומר הם בסדר?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע: עמותת סיוע = 'כוחות עילית' מקצועיים. הדירקטוריון לחוץ.\n2. אוכלוסייה: 60 עובדים + מנהלים + ד\"ר רחל (בין לבין).\n3. חשיפה: 2+ שנות CTS משני + CTS ישיר (חלק עבדו בשטח).\n4. ארגון: מה הדירקטוריון מוכן לממן?\n5. מדידה: ProQOL לפני ואחרי.\n6. מוכנות: ד\"ר רחל = שומר סף. בלי אמונה שלה - כלום לא יקרה."}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "שלב א - מצפן חוסן ארגוני (נקודת פתיחה):\n- 'לא מציע טיפול - מציע אבחון. 2 מפגשים ואז מחליטים ביחד.'\n- תוצר: מפת חוסן + המלצות.\n\nשלב ב (לאחר אמון):\n- שימור צוות בחירום מתמשך (3 מפגשים).\n- הכשרת מנהלים בחירום.\n\nלמנהל 'העייף' (נפרד לחלוטין):\n- 'יש קולגה במרכז החוסן - לא בתוך מה שנעשה לצוות. שיחה אחת, ללא מחויבות.'\n\nמה לא להציע:\n- 'יום גיבוש' - מסיח.\n- שימור צוות ישיר ללא אמון ראשוני."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. CTS משנית ב-30 שניות: 'כשעוזרים לאנשים בטראומה - הגוף שלנו גם נחשף. זו פיזיולוגיה.'\n2. מצפן כנקודת פתיחה: 'אבחון' פחות מאיים מ'טיפול'. נותן לד\"ר רחל תחושת שליטה.\n3. גיבוש vs שיח מעבד vs שימור: גיבוש=הנאה. שיח מעבד=עיבוד. שימור=מנגנון ארגוני שוטף.\n4. עבודה עם לקוח מכחיש: לא 'אתה טועה' - אלא 'בוא נבדוק ביחד.'\n5. גבולות: לא לנסות 'לשכנע' - לשאול. לא לחשוף 'כל מה שראינו'."}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי מצפן מוצלח:\n- 'תכנית שנתית לעמותות סיוע' - ד\"ר רחל מפנה לעמותות שותפות.\n- 'האם יש עמותות שותפות בסיטואציה דומה?' - הרחבה.\n- פוטנציאל: שותפות קבועה עם ארגונים הומניטריים - כנס שנתי, אחזקה."}]},
+{id:8,p:3,axis:"הפניה קלינית",type:"הפניה למרכז חוסן — מסלול 3",title:"\"כלים לניהול מתח\" — פנייה פרטית",client:"אמיר ל׳, עצמאי, אב לשניים, גיל 41",duration:"20–25 דק׳",difficulty:"בינוני",
+intro:"הסימולציה מתמקדת בהפניה קלינית למרכז חוסן — מסלול 3 (עיבוד והתאוששות). נציג ב לומד לזהות צורך קליני, לאבחן אדם פרטי לפי 6 קטגוריות ולהפנות בכבוד.",
+goals:["לזהות צורך קליני בפנייה פרטית — מסלול 3 לפי מטריצה","לאבחן אדם פרטי לפי 6 קטגוריות","להפנות למרכז חוסן ולהסביר מה הוא מציע","לשמור על גבולות: מנהל פרויקט ≠ מטפל"],
+caseText:"הודעת וואטסאפ (פברואר 2026):\n\n\"שלום, קיבלתי את המספר מחבר. אני מחפש משהו שיעזור לי להירגע. מאז אוקטובר 2023 קשה לי להתמקד, לא ישן טוב. אני עצמאי, לא עושה מילואים, ומרגיש שאני אמור להסתדר. אם אפשר איזו סדנה על ניהול מתח. אגב, חבר קרוב שלי נפל בנובמבר 2023.\"\n\n[מנחה: מסלול 3 — עיבוד. CTS עקיפה + שכול. \'לא עושה מילואים\' = אמיר חש בושה. זקוק לטיפול קליני, לא סדנה.]",
+cues:["מה שינה מאוקטובר 2023 — כמה זמן? (ציר CTS)","\"אמור להסתדר\" — מה פירוש זה עבורך?","ספר לי על החבר שנפל — (בזמן שאמיר מוכן)","האם פגשת אדם מקצועי מאז? מה חיפשת ולא מצאת?"],
+steps:[
+{n:1,t:"2 דק׳",label:"קריאה + מיפוי",desc:"נציג א = אמיר. נציג ב = מנהל הפרויקט. קראו. נציג ב: מה המסלול לפי מטריצה? (מסלול 3 — עיבוד). מה מוצרי קואליציה מתאימים? מה אסור להציע?"},
+{n:2,t:"6 דק׳",label:"שיחת אבחון עדינה",desc:"נציג ב: שאלות לפי 6 קטגוריות — ציר זמן, שינה, תפקוד, \'האגב\' של החבר. לא לדחוף. מרחב לנציג א להוסיף."},
+{n:3,t:"4 דק׳",label:"מה הקואליציה יכולה?",desc:"נציג ב: אמיר זקוק למרכז חוסן (שיחה ראשונית) → הפניה לטיפול קליני (EMDR? SE?). מה מרכז חוסן מציע? מה הוא לא?"},
+{n:4,t:"5 דק׳",label:"הפניה מכובדת",desc:"נציג ב: \'מרכז החוסן הוא לא רק לנפגעים קשים — זה מקום שמבין בדיוק את מה שעובר עליך.\' לא להפנות בסטיגמה. מה השפה? מה צעדי ההפניה?"},
+{n:5,t:"4 דק׳",label:"רפלקציה ארגונית",desc:"מה גבולות מנהל הפרויקט מול אדם פרטי? מה היה קורה אם היינו מציעים \'סדנה\'?"}],
+discussion:["מה הסכנה בהצעת \'סדנה\' לאמיר — ומה ההצעה הנכונה?","איך 6 קטגוריות האבחון עובדות עם אדם פרטי — מה שונה?","כיצד מסבירים מרכז חוסן ללא סטיגמה — בשפת הלקוח?","מה גבולות מנהל הפרויקט לעומת מטפל במרכז חוסן?","כיצד CTS עקיפה שונה מ-CTS ישירה — ומה משתנה בהצעה?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "אדם פרטי + CTS עקיפה + שכול. מסלול 3: עיבוד והתאוששות.\n\nמה מייחד: 'לא עושה מילואים' = אמיר חש בושה ואשמה. 'אמור להסתדר' = נורמליזציה שגויה שמונעת פנייה לעזרה.\n\nגבולות ברורים: מנהל פרויקט לא = מטפל. הפניה = המוצר."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "1. 'מה שינה מאוקטובר 2023 - שינה, ריכוז, חברויות, עבודה?' (ציר CTS)\n2. 'אמור להסתדר - מה הגבר שאתה מכיר יגיד על זה?' (לנרמל ולשחרר)\n3. 'ספר לי על החבר - [רק כשאמיר מוביל לנושא, לא לדחוף].'\n4. 'מה ניסית עד היום? מה עזר קצת?'\n5. 'מה אתה מחפש - לא מה אתה צריך - מה אתה מחפש?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "1. רקע: עצמאי, לא מגויס - מחוץ למסגרת. מחפש 'להירגע' - לא לעבד.\n2. אוכלוסייה: גבר 41, אב - אוכלוסייה שפחות פונה.\n3. חשיפה: CTS עקיפה (דרך חבר שנפל) + שכול ספציפי. 2+ שנים.\n4. ארגון: פרטי - אין מסגרת. יכולת כלכלית? ביטוח?\n5. מדידה: האם פנה למרכז + follow-up.\n6. מוכנות: וואטסאפ = ספי פנייה נמוך. 'אגב' = רצון לדבר."}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "הפניה למרכז חוסן (שלב א):\n- 'שיחה ראשונית - חינם, ללא מחויבות. הם מכירים בדיוק את מה שעובר עליך.'\n- שפה: לא 'פסיכולוג' - 'מישהו שמבין.'\n- לא: 'אתה צריך טיפול' - 'זה מקום שיעזור לחשוב ביחד.'\n\nהפניה קלינית (שלב ב, דרך המרכז):\n- EMDR: לשכול ספציפי.\n- SE (Somatic Experiencing): אם יש ביטויים גופניים.\n- טיפול נרטיבי: אם עיבוד זהות ('לא לוחם') חשוב.\n\nמה לא:\n- לא 'סדנה' - קבוצה לא מתאים.\n- לא לנסות 'לסגור' נושא החבר בשיחת וואטסאפ."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. הסכנה ב'סדנה': קבוצה + בושה + אשמה = לא מסוגל לפתוח בפומבי. נזק אפשרי.\n2. 6 קטגוריות לפרטי: 'ארגון ומשאבים' = יכולת כלכלית, ביטוח. 'מוכנות' = ספי פנייה נמוך.\n3. מרכז חוסן ללא סטיגמה: 'מרכז חוסן לא לאנשים שבורים - זה מקום שמכיר חרבות ברזל.'\n4. גבולות מנהל פרויקט: לא לעבד עם אמיר. לא לשאול עוד על החבר. הפניה = המוצר המלא.\n5. CTS עקיפה vs ישירה: עקיפה = דרך חשיפה לנפגעים. 'פחות לגיטימי' בתחושת האדם = מסביר 'אמור להסתדר'."}, {"label": "הכוונה לפיתוח מתמשך", "text": "לאמיר: לאחר שיחה ראשונית - המרכז ממשיך. תפקיד מנהל הפרויקט הסתיים.\n\nלקואליציה - מערכתי:\n- עצמאים + לא מגויסים = קבוצת כשל מערכתי.\n- הצע: 'קבוצת תמיכה לעצמאים בתקופת מלחמה' - פיילוט.\n- שאל: 'האם המרכז מעוניין בפרויקט פנייה ראשונה?' - כניסה דרך ערוצי וואטסאפ."}]},
+{id:9,p:0,axis:"ציר חוסן רשותי",type:"תכנית רשותית — 3 בעיות בו-זמנית",title:"עירייה: שלוש בעיות במקום אחת",client:"רונית מ׳, מנהלת שירותי רווחה, עירייה מעורבת",duration:"35–40 דק׳",difficulty:"גבוה מאוד",
+intro:"הסימולציה מדמה רשות עם 3 ביטויי CTS בו-זמנית: שחיקה מקצועית, חוסר אמון קהילתי, ומרכז חוסן ריק. נציג ב לומד לפרק בקשה מורכבת, לתעדף ולבנות תכנית מוצרים רב-שכבתית.",
+goals:["לפרק בקשה מורכבת ל-3 מסלולים לפי הקטלוג","לזהות 3 ביטויי CTS שונים ברשות","לתכנן תכנית מוצרים: שימור צוות / שגרירי חוסן / מרכז חוסן","לנהל ציפיות ולוח זמנים של רשות"],
+caseText:"רונית שולחת מייל (מרץ 2026):\n\n\"יש לנו כמה דברים:\n1. עו\"סים שחוקים ומאיימים לעזוב\n2. הקהילה הערבית לא מגיעה לשירותים — לא בוטחת\n3. יש לנו מרכז חוסן ריק שנבנה בתקציב ממשלתי\n\nאם אפשר לדעת עד שבוע הבא — יש לי ישיבת מועצה.\"\n\n[מנחה: 3 ביטויי CTS: עו\"סים = CTS ישירה; קהילה ערבית = CTS + חוסר אמון; מרכז ריק = כשל מערכתי. 3 מסלולים נפרדים.]",
+cues:["מה הדחיפות — מה גרם לפנייה עכשיו? (הקשר CTS)","כמה זמן העו\"סים בחשיפה? (ציר CTS ישיר)","מה קרה בין הקהילה הערבית לרשות?","מה \'הצלחה\' בישיבת המועצה — מה צריך לצאת?"],
+steps:[
+{n:1,t:"3 דק׳",label:"קריאה + פירוק",desc:"נציג א = רונית. נציג ב = מנהל הפרויקט. קראו. נציג ב מפרק ל-3 מסלולים לפי מטריצה. מה CTS של כל מסלול? מה מוצרי קואליציה?"},
+{n:2,t:"10 דק׳",label:"אבחון 6-קטגוריות",desc:"נציג ב שואל על 3 הבעיות: עו\"סים (כמה זמן? מה ניסו?), קהילה ערבית (מה קרה? מה מנהיגים?), מרכז ריק (מי אחראי? תקציב?)."},
+{n:3,t:"8 דק׳",label:"תכנית מוצרים 3-שכבות",desc:"נציג ב: עו\"סים → שימור צוות + שיח מעבד (מיידי). קהילה ערבית → שגרירי חוסן + גשרנות תרבותית (חודשיים). מרכז חוסן → מצפן + מובילי חוסן (3-6 חודשים). מה קודם?"},
+{n:4,t:"7 דק׳",label:"ניהול ציפיות",desc:"נציג ב לנציג א: לישיבת מועצה — לא \'פתרון\' אלא \'תכנית שלבית עם לוחות זמנים\'. מה הקואליציה מציעה? מה הרשות עושה לבד?"},
+{n:5,t:"5 דק׳",label:"רפלקציה ארגונית",desc:"מה קואליציה מציעה שעירייה לא יכולה לבד? מה סיכוני \'הכל בבת אחת\'?"}],
+discussion:["כיצד 3 ביטויי CTS שונים דורשים 3 מסלולי מוצר שונים?","מה הסיכון ב\'הכל בבת אחת\' — ואיך מנהלים ציפיות?","מה ייחודי בעבודה עם קהילה שלא בוטחת בשירותים?","כיצד מציגים לישיבת מועצה — מה השפה הנכונה?","כיצד מתכננים מדידה Kirkpatrick ל-3 מסלולים שונים?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "רשות מקומית + 3 ביטויי CTS שונים בו-זמנית. שלושה מסלולים נפרדים:\n- עו\"סים: CTS ישיר, מסלול: 'כרגע קורה' + שחיקה.\n- קהילה ערבית: CTS + חוסר אמון מערכתי.\n- מרכז חוסן ריק: כשל מערכתי + בנייה מחדש."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "לעו\"סים: 'כמה זמן בחשיפה? מה השתנה בחודש האחרון שגרם לאיום בעזיבה?'\nלקהילה ערבית: 'מה קרה בין הקהילה לרשות? מי מנהיגי הקהילה - האם פגשתם?'\nלמרכז: 'מי ממונה? מה תקציב התפעול?'\nלרונית: 'מה הצלחה בישיבת המועצה - מה צריך לצאת?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "לעו\"סים:\n- רקע: שחיקה 2+ שנים. חשיפה: CTS ישיר + משני. מדידה: ProQOL.\n\nלקהילה ערבית:\n- רקע: חוסר אמון + חוסר גישה. ארגון: מנהיגים פנימיים? מה גרם לחוסר אמון?\n\nלמרכז:\n- רקע: הוקם בתקציב - מי אחראי? ארגון: תקציב, כ\"א, מיקום."}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "מסלול א - עו\"סים (מיידי, 1-2 שבועות):\n- שיח מעבד + שימור צוות + ייעוץ למנהלי רווחה.\n\nמסלול ב - קהילה ערבית (2-4 חודשים):\n- שגרירי חוסן מתוך הקהילה הערבית - הכשרה בערבית.\n- גשרנות תרבותית: מנחים דוברי ערבית.\n- בניית אמון קודם - לפני כל 'תכנית'.\n\nמסלול ג - מרכז חוסן (3-6 חודשים):\n- מצפן חוסן לרשות: מה המרכז צריך להיות?\n- הכשרת מנהל מרכז + מובילי חוסן.\n\nלישיבת מועצה:\n- 'תכנית שלבית עם לוחות זמנים ומדידה' - לא 'פתרון'."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. 3 ביטויי CTS = 3 מסלולים: שחיקה מקצועית, חוסר אמון קהילתי, כשל מערכתי - כל אחד גישה שונה.\n2. הסיכון ב'הכל בבת אחת': מגרסה משאבים, ציפיות שלא ניתן לקיים.\n3. קהילה שלא בוטחת: להיכנס דרך מנהיגים פנימיים + שפה מותאמת + מנחים מהקהילה.\n4. שפה לישיבת מועצה: 'תכנית שלבית': שלבים + אחריות + תוצאות + לוחות זמנים.\n5. מדידה: עו\"סים=ProQOL. קהילה=גישה לשירותים. מרכז=מספר מגיעים."}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי הצלחת 3 המסלולים:\n- 'תכנית עיר חוסן': שותפות קבועה עם העירייה - מנגנון שנתי.\n- מרכז חוסן מנוהל כשותפות (קואליציה + עירייה).\n- 'האם ראש העיר מעוניין להיות עיר מודל לחוסן?' - הרחבה ציבורית."}]},
+{id:10,p:2,axis:"תכניות ארוכות טווח",type:"הצעת פרויקט מקיפה — 4 שכבות",title:"בית אבות: חזון שנה שלמה",client:"יצחק פ׳, מנהל בית אבות, 280 דיירים + 150 עובדי טיפול",duration:"35–40 דק׳",difficulty:"גבוה מאוד",
+intro:"הסימולציה מדמה פרויקט CTS מורכב ביותר: ניצולי שואה + מלחמה + עובדי מילואים. נציג ב לומד לתכנן פרויקט שנתי עם מוצרי קואליציה מרובים, לתעדף לפי תקציב ולבנות מדידה מקדמית.",
+goals:["לתכנן פרויקט שנתי מרובת-שכבות לפי הקטלוג","לזהות CTS מורכב: ניצולי שואה + חירום פעיל","לבחור מוצרי קואליציה לכל שכבה","לתכנן מדידה Kirkpatrick מראש ולנהל תקציב"],
+caseText:"יצחק מגיע מוכן (ינואר 2026):\n\n\"יש לנו 280 דיירים, כולל 40 ניצולי שואה שה-7 באוקטובר 2023 הפעיל אצלם דברים קשים. 150 עובדי טיפול — 35% היו במילואים. משפחות שמתקשרות ולא מבינות למה הדייר \'שינה\'. ואני — מנסה להחזיק הכל.\"\n\n\"התקציב — 80,000 ש\"ח. אני רוצה תכנית שנה שלמה — ארבעה רבדים.\"\n\n[מנחה: CTS מורכב ביותר. ניצולי שואה = CTS כפולה. 80K = תקציב מוגדר. שלב 5 פיתוח תוכן: מה מו\"פ אומרת?]",
+cues:["מה מצב ניצולי השואה — מה הטריגרים? מה כבר נעשה? (CTS כפולה)","מה מצב עובדי הטיפול — 35% מילואים, מה שאר 65%?","מה יצחק עצמו צריך? (מי מטפל בטיפול?)","80K ש\"ח — מה לוח הזמנים? מי מחליט על הקצאה?"],
+steps:[
+{n:1,t:"3 דק׳",label:"קריאה + מיפוי 4 שכבות",desc:"נציג א = יצחק. נציג ב = מנהל הפרויקט. קראו. נציג ב ממפה 4 שכבות לפי מטריצה + מוצרי קואליציה לכל שכבה."},
+{n:2,t:"12 דק׳",label:"אבחון 6-קטגוריות × 4 שכבות",desc:"נציג ב שואל: דיירים (ניצולי שואה — EMDR? SE?), עובדים (שימור צוות + מצפן), משפחות (וובינר?), הנהלה (ייעוץ למנהלים). ציר CTS לכל שכבה."},
+{n:3,t:"8 דק׳",label:"תכנית מוצרים + תקציב",desc:"נציג ב: פאזה 1 (30K): מצפן + שיח מעבד לעובדים. פאזה 2 (30K): קבוצת טיפול לניצולי שואה (SE/EMDR). פאזה 3 (20K): וובינר למשפחות + ייעוץ ליצחק."},
+{n:4,t:"5 דק׳",label:"מדידה ודיווח",desc:"נציג ב: מדידה לפני — ProQOL לעובדים. מדידה 3 חודשים — שינוי. מדידה 12 חודשים — תוצאות. מה יצחק מדווח לדירקטוריון?"},
+{n:5,t:"6 דק׳",label:"רפלקציה ארגונית",desc:"מה שלב 5 (אישור מו\"פ) אומר על תכנית זו? מה הסיכון בפרויקט 80K ללא מדידה מקדמית?"}],
+discussion:["כיצד CTS כפולה של ניצולי שואה שונה מ-CTS \'רגילה\' — ואיך משפיע על הבחירה הקלינית?","כיצד מתעדפים 4 שכבות כשתקציב מוגבל?","מה שלבי פיתוח תוכן ל-5 שלבים — ואיך מיישמים בפרויקט שנתי?","כיצד מתכננים מדידה Kirkpatrick ל-4 שכבות?","מה הסיכון לקואליציה בפרויקט גדול ללא מדידה מראש?"],
+answers:[{"label": "מסלול לפי מטריצה", "text": "4 שכבות + CTS מורכב ביותר.\n- ניצולי שואה: CTS כפולה - טראומה ראשונית + ריאקטיבציה מ-7 אוקטובר. שכבה הדורשת מומחיות קלינית ייחודית.\n- עובדים: CTS ישיר (35% מילואים) + CTS משני (65% שנשארו).\n- משפחות: CTS עקיפה + מידע חסר.\n- יצחק: מנהל 'בין לבין' - לא מקבל תמיכה.\n- 80,000 ש\"ח = מגבלה מוגדרת = חייבים לתעדף."}, {"label": "שאלות CTS מפתח - ניתוח", "text": "לניצולי שואה:\n- 'מה ספציפית הפעיל ב-7 אוקטובר 2023 אצלם? מה הטריגרים?'\n- 'מה כבר נעשה - מי ליווה עד כה?'\n\nלעובדים:\n- 'מה מצב 65% שנשארו - מה עשו בזמן שהאחרים היו במילואים?'\n\nליצחק:\n- 'מה יצחק עצמו צריך - לא רק הדיירים.'\n- '80,000 ש\"ח - מי מחליט על הקצאה? מה לוח הזמנים לתוצאות?'"}, {"label": "6 קטגוריות האבחון - תשובות", "text": "ניצולי שואה: רקע=80+ שנה + ריאקטיבציה. אוכלוסייה=גיל, קוגניציה, שפה (יידיש? פולנית?). חשיפה=כפולה. מוכנות=לעתים מתנגדים לפסיכולוגים.\n\nעובדים: 3 קבוצות: 35% מילואים + 65% שנשארו + 35% שחזרו.\n\nמשפחות: CTS עקיפה. מה גורם ל'למה הדייר שינה?'.\n\nיצחק: מנהל = 'between' - לא מקבל תמיכה, לא מבקש."}, {"label": "מוצרי קואליציה - הצעה מיטבית", "text": "פאזה 1 (30K, 1-3 חודשים - עובדים קודם):\n- מצפן חוסן לצוות הטיפול (2 מפגשים).\n- שיח קבוצתי מעבד x2 (35% ו-65% בנפרד).\n- ייעוץ ליצחק: 4 מפגשים אישיים.\n\nפאזה 2 (30K, 4-6 חודשים - ניצולי שואה):\n- קבוצת טיפול ממוקדת: SE / EMDR (לפי אבחון קליני).\n- מנחה מתמחה בניצולי שואה + CTS.\n- שפה: לא 'טיפול' - 'קבוצת שיחה'.\n\nפאזה 3 (20K, 7-12 חודשים - משפחות):\n- וובינר 'הילד בצל האירוע' x2 (עברית + רוסית?).\n- קו תמיכה לשאלות משפחות.\n\nמדידה: ProQOL לפני פאזה 1 + 3 חודשים + 6 חודשים + 12 חודשים."}, {"label": "שאלות הדיון - ניתוח מורחב", "text": "1. CTS כפולה של ניצולי שואה: ריאקטיבציה = 80 שנה של הדחקה נפתחת מחדש. לא PTSD רגיל. דורש: מנחה מומחה, קצב איטי.\n2. תיעדוף 4 שכבות: ראשית עובדים (מנוף). שנית ניצולי שואה. שלישית משפחות.\n3. שלבי פיתוח תוכן: שלב 5 (אישור מו\"פ) = חובה לפרויקט 80K.\n4. מדידה ל-4 שכבות: כל שכבה כלי שונה. K3 לעובדים, K4 לניצולי שואה.\n5. הסיכון ללא מדידה: 80K ש\"ח ללא נקודות ביניים = אין יכולת לתקן."}, {"label": "הכוונה לפיתוח מתמשך", "text": "אחרי שנה מוצלחת:\n- 'מודל בית אבות חוסן' - שנה שנייה: אחזקה + הרחבה.\n- יצחק כ-ambassador: הצגה לבתי אבות נוספים ברשת.\n- פוטנציאל: 'בתי אבות חוסן ישראל' - מודל ארצי.\n- שנה שנייה: הכשרת 'נציגי חוסן' פנימיים."}]}
+];
+
+var ANSWERS={
+1:{ideal:"שאלת הפתיחה הנכונה היא 'כמה זמן?' ולא 'מה קרה?'. הצוות ב-CTS של 14+ חודשים — לא אירוע בודד. ההצעה הנכונה: שיח קבוצתי מעבד (90 דק׳, מנחה מוסמך) — לא הרצאה. לאחות: הפניה נפרדת למרכז חוסן, לא כחלק מהפרויקט הצוותי. מנהל הפרויקט מציג את ההבדל בין הרצאה/שיח מעבד/הכשרה לפי הקטלוג.",
+mistakes:["הצעת 'הרצאה' כפי שהתבקש — בלי לאבחן","לא לשאול שאלות CTS: כמה זמן? מה הציר?","לטפל גם בצוות וגם באחות בפרויקט אחד — ללא הפרדה","הצעת 'יום גיבוש' כפתרון"],
+products:["שיח קבוצתי מעבד — מודל קמחי / משאבי\"ם (90-120 דק׳)","הפניה למרכז חוסן לאחות — שיחה ראשונית + הפניה לטיפול קליני"],
+cts:["שאלה מרכזית: כמה זמן הצוות בחשיפה? (14+ חודשים = CTS)","שאלה: מה קרה בחודשים האחרונים שגרם לפנייה עכשיו?","אבחון: האם האחות במסלול 3 (עיבוד)?"]},
+2:{ideal:"הלקוח מבקש הרצאה — אך האירוע (מוות תלמיד) על רקע CTS של שנת 2025-2026 מצריך שיח מעבד, לא הרצאה. נציג ב מסביר ההבדל ומציע: שיח קבוצתי מעבד לצוות (120 דק׳) + מפגש נפרד קצר למורי הכיתה הספציפית.",
+mistakes:["לקבל את בקשת 'ההרצאה' ישירות ללא אבחון","לא להפריד בין מורי הכיתה לשאר הצוות","לא לשאול שאלות CTS על הרקע הכולל","להציע מידע על אובדן במקום עיבוד רגשי"],
+products:["שיח קבוצתי מעבד (120 דק׳, קבוצה עד 25) — מנחה מוסמך","פעילות מיודעת-טראומה לאחר מכן (אופציה)","EmotionAid® — כלים לוויסות למורים (הרחבה אפשרית)"],
+cts:["שאלה: מה מצב הצוות מהשנה האחרונה — לפני האירוע?","שאלה: מה ה-CTS הרקעי? האירוע הספציפי הוא על גבי מה?","אבחון: 3 שבועות = עדיין שלב חריף, לא 'לאחר'"]},
+3:{ideal:"14-30 חודשי חירום = CTS קלאסי. אין 'לפני/אחרי'. ההצעה: שלבית — פאזה א: שגרירי חוסן (6 מפגשים × 16 תושבים). פאזה ב: מצפן חוסן לרשות + הכשרת מרכז חוסן. פאזה ג: מובילי חוסן. מדידה מוגדרת מראש.",
+mistakes:["לא לשאול כמה זמן בחירום לפני ההצעה","להציע 'תכנית שנה' ללא שלבים ותעדוף","לבלבל בין שגרירי חוסן למובילי חוסן","לא להגדיר מה הרשות עושה לעומת מה הקואליציה עושה"],
+products:["שגרירי חוסן בקהילה — הכשרה (6 מפגשים × 3 שעות + ליווי)","מצפן חוסן ארגוני — אבחון רשות","מובילי חוסן ברשות מקומית — תכנית רב-שנתית","גש\"ר מאח\"ד — לצוותי מתנדבים (מפגש חוויתי)"],
+cts:["שאלה: כמה זמן בחירום? (CTS — לא אירוע בודד)","שאלה: מה מנת הטראומה המצטברת? מה יכולת התפקוד?","אבחון: שלב חירום פעיל + עיבוד בו-זמנית — מה קודם?"]},
+4:{ideal:"CTS ארגוני: 30% מילואים = שחיקה משנית ב-70% הנותרים. מצפן חוסן כנקודת פתיחה לאבחון (לא ייעוץ ישיר). לאחות האבלה: הפניה נפרדת למרכז חוסן — לא חלק מהפרויקט הארגוני.",
+mistakes:["להציע ODT ישיר ללא אבחון מצפן","לכלול את העובדת האבלה בפרויקט הארגוני","לא לשאול היכן הארגון במצפן חוסן (היערכות/תגובה/שיקום)","לא לזהות שה'הצלחה' היא גורם לחץ ב-CTS"],
+products:["מצפן חוסן ארגוני — 4-6 מפגשים אבחון","שימור צוות בחירום מתמשך — 3 מפגשים","ייעוץ למנהלים בחירום — ליווי מנהלי ביניים","הפניה למרכז חוסן (נפרד) — לעובדת האבלה"],
+cts:["שאלה: כמה זמן הארגון בחשיפה? (2+ שנות מלחמה)","שאלה: מה ציר נוכח/נפקד? (30% מילואים — CTS משנית)","אבחון לפי מצפן: שלב התגובה או שיקום?"]},
+5:{ideal:"מוצר הדגל: נאמני/מובילי חוסן. הכשרה מובנית: 4 מפגשים × 4 שעות + ליווי מתמשך. גבולות ברורים: מורה-מכפיל = זיהוי + תמיכה ראשונית + הפניה — לא טיפול. מדידה pre/post + follow-up 3 חודשים.",
+mistakes:["לתכנן הרצאה אחת במקום שרשרת הכשרה","לא להגדיר גבולות תפקיד מורה-מכפיל","לא לשאול על ה-CTS של המורים עצמם","לא לכלול מנגנון הפניה לפסיכולוג"],
+products:["נאמני חוסן בארגון/מחוז — 4 מפגשים × 4 שעות + ליווי","פעילות מיודעת-טראומה בחינוך — 6-13 מפגשים (הרחבה)","גש\"ר מאח\"ד — לצוותי מורים (סדנה חוויתית)"],
+cts:["שאלה: מה מצב המורים עצמם? (CTS כפול: ילדים + מורים)","שאלה: כמה זמן החשיפה הכפולה?","מדד CTS: יכולת תפקוד של מורים תחת לחץ מתמשך"]},
+6:{ideal:"200 עו\"סים = CTS משני (תשישות חמלה). הרצאה מתאימה לחשיפה לתוכן — לא למיומנות. מסר ברור: CTS + תשישות חמלה + 3 כלים. 'כלים פרקטיים' בהרצאה = סכנה לפתיחת תהליכים ללא הכלה. חלופה: להוסיף סדנה (90 דק׳ קבוצות קטנות).",
+mistakes:["להכניס 'כלים פרקטיים' מבלי להוסיף מסגרת עיבוד","לא לזהות ש-200 עו\"סים = CTS משני","לא לבנות סילבוס לפי 5 שלבים","לא לשאול מה ה'הצלחה' — מה הם לוקחים?"],
+products:["הרצאת מפתח (90-120 דק׳) — CTS + תשישות חמלה","שחיקה — זיהוי, מניעה ותמיכה עצמית (וובינר נלווה)","שימור עצמי, התמודדות ומניעת שחיקה — הכשרה-גג (המשך)"],
+cts:["שאלה: כמה זמן עו\"סים אלה עובדים בחשיפה?","שאלה: מה קיבלו עד כה לשמירה עצמית?","אבחון: תשישות חמלה = CTS משני — לא 'שחיקה' רגילה"]},
+7:{ideal:"CTS משנית בארגון + הכחשה ארגונית. לא לפתוח ב'טיפול' אלא ב'אבחון' — מצפן חוסן. 'גיבוש' ≠ שימור צוות. מפרידים: אבחון (מצפן) → שימור צוות → הכשרת מנהלים. לא ODT חד-פעמי.",
+mistakes:["לקבל בקשת 'יום גיבוש' ישירות","לא לשאול שאלות CTS לפני ההצעה","לא לזהות שהמנהל ה'עייף' = סימן אזהרה ל-CTS","להציע 'עיבוד' לארגון שמכחיש — להתחיל מ'אבחון'"],
+products:["מצפן חוסן ארגוני — 2 מפגשים (אבחון ראשוני)","שימור צוות בחירום מתמשך — 3 מפגשים × 3 שעות","ייעוץ למנהלים בחירום — ליווי מנכ\"לית"],
+cts:["שאלה: כמה זמן 60 עובדים בחשיפה מתמשכת? (CTS משני)","שאלה: מה מנגנוני שימור עצמי קיימים היום?","אבחון: 'עייפות' המנהל = סימן CTS — כמה כאלה יש?"]},
+8:{ideal:"מסלול 3 (עיבוד והתאוששות). אמיר לא 'לא מספיק פגוע' — הוא ב-CTS עקיפה + שכול. 'סדנה' לא מתאימה — זקוק לשיחה ראשונית במרכז חוסן + הפניה לטיפול קליני. הפניה בשפה של 'הבנה' לא 'פתולוגיה'.",
+mistakes:["להציע סדנה כפי שהתבקש","לא לשאול על החבר שנפל — להשאיר את ה'אגב' ללא מענה","לא לזהות CTS עקיפה + שכול","להסביר ל'אמיר שהוא צריך טיפול' — שפה מרחיקה"],
+products:["שיחה ראשונית במרכז חוסן (חינם)","הפניה לטיפול קליני: SE (Somatic Experiencing), EMDR, או TF-CBT","מעש\"ה — כלי ראשוני לוויסות (לאמיר עצמו לפרקטיקה)"],
+cts:["שאלה: כמה זמן מאוקטובר 2023? (2+ שנות CTS עקיפה)","שאלה: מה השתנה בתפקוד, שינה, קשרים?","אבחון: 'אמור להסתדר' = נורמליזציה שגויה של CTS"]},
+9:{ideal:"3 בעיות = 3 ביטויי CTS נפרדים + 3 מסלולים נפרדים. לא 'פתרון בשבוע' — תכנית שלבית. עו\"סים: מיידי — שיח מעבד. קהילה ערבית: חודשיים — שגרירי חוסן + גשרנות. מרכז חוסן: 3-6 חודשים — מצפן + מובילי חוסן.",
+mistakes:["לנסות לפתור 3 בעיות בתכנית אחת","לא לפרק לשלושה מסלולים נפרדים","לא לזהות שלכל בעיה CTS שונה","להבטיח 'תשובה עד שבוע הבא' ללא אבחון"],
+products:["שיח קבוצתי מעבד — לעו\"סים (מיידי, 90-120 דק׳)","שגרירי חוסן בקהילה — לקהילה הערבית (+ רגישות תרבותית)","מצפן חוסן ארגוני + מובילי חוסן — למרכז חוסן"],
+cts:["עו\"סים: כמה זמן חשיפה ישירה? (CTS ישירה)","קהילה ערבית: מה קרה? מה חוסר האמון? (CTS + פגיעה ביחסים)","מרכז ריק: מה הכשל המערכתי? (CTS מוסדי)"]},
+10:{ideal:"CTS מורכב ביותר: ניצולי שואה (CTS כפולה) + עובדים (CTS ישירה + שחיקה) + משפחות (CTS עקיפה). 4 שכבות = 4 מסלולי מוצרים. תקציב 80K מחייב תעדוף. מדידה: ProQOL לעובדים לפני ואחרי.",
+mistakes:["לא לאבחן כל שכבה בנפרד","להכניס ניצולי שואה וצעירים לאותה תכנית","לא לשאול מה יצחק עצמו צריך (מי מטפל בטיפול?)","לבנות תכנית שנה ללא מדידה מקדמית"],
+products:["SE/EMDR — לניצולי שואה (קבוצה קטנה + פרטני)","שימור צוות בחירום מתמשך — לעובדי טיפול (3 מפגשים)","מצפן חוסן ארגוני — לאבחון ולתכנון","וובינר למשפחות — חינוכי, 90 דק׳","ייעוץ למנהלים — לבניית חוסן מנהיגותי (ליצחק)"],
+cts:["ניצולי שואה: CTS כפולה = טראומה ראשונית + עיבוד מחדש","עובדים: 35% מילואים = CTS ישירה + שחיקה משנית","משפחות: CTS עקיפה דרך המגע עם הדייר/החייל"]}
+};
+
+var TABS=['הסבר ומטרות','תיאור המקרה','צעדי ביצוע','שאלות לדיון','תשובות מפתח'];
+var ICONS=['ti-info-circle','ti-file-text','ti-list-check','ti-message-circle-2','ti-lock'];
+var MANAGER_PW='itc2026';
+var GK='itc_grp_v2', EK='itc_ed_v2', SCK='itc_sc_v2', ULK='itc_ul_v3';
+
+var PALETTE=[
+  {main:'#1A6B6B',dim:'#134f4f',lb:'#f0fdfd',tb:'#ccfbf1',db:'#e0f7f7'},
+  {main:'#8B1847',dim:'#6d1238',lb:'#fff0f6',tb:'#fdd6e7',db:'#fce7f0'},
+  {main:'#1B3B6F',dim:'#142d55',lb:'#eff6ff',tb:'#bfdbfe',db:'#dbeafe'},
+  {main:'#4A1F78',dim:'#38185c',lb:'#faf5ff',tb:'#e9d5ff',db:'#f3e8ff'}
+];
+function Pc(sim){return PALETTE[sim.p||0];}
+
+var S={screen:'cards',cur:0,tab:0,groups:[],edits:{},mgrTab:0,mgrEIdx:0,mgrETab:0,
+       cNames:['','',''],cIdx:null,msg:'',msgT:'',mgrAssignCard:null,mgrAssignNames:['','','']};
+var SC={}, UL={};
+
+function esc(s){if(!s&&s!==0)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function getClaim(sim){return S.groups.find(function(g){return g.cardId===sim.id;});}
+function getVal(sim,f){var e=S.edits[sim.id]||{};if(e[f]===undefined)return sim[f];var r=e[f];if(f==='goals'||f==='cues'||f==='discussion')return r.split('\n').filter(Boolean);if(f==='steps'){try{return JSON.parse(r);}catch(er){return sim.steps;}}return r;}
+
+/* ── STORAGE ── */
+function lsLoad(){
+  try{var g=localStorage.getItem(GK);if(g)S.groups=JSON.parse(g);}catch(e){}
+  try{var ed=localStorage.getItem(EK);if(ed)S.edits=JSON.parse(ed);}catch(e){}
+  try{var sc=localStorage.getItem(SCK);if(sc)SC=JSON.parse(sc);}catch(e){}
+  try{var ul=localStorage.getItem(ULK);if(ul)UL=JSON.parse(ul);}catch(e){}
+}
+function lsSaveGrp(){try{localStorage.setItem(GK,JSON.stringify(S.groups));}catch(e){}}
+function lsSaveEd(){try{localStorage.setItem(EK,JSON.stringify(S.edits));}catch(e){}}
+function lsSaveSC(){try{localStorage.setItem(SCK,JSON.stringify(SC));}catch(e){}}
+function lsSaveUL(){try{localStorage.setItem(ULK,JSON.stringify(UL));}catch(e){}}
+
+/* ── SCORING ── */
+function cardScore(cid){var s=SC[cid]||{};return Object.values(s).filter(Boolean).length*10;}
+function cardMax(sim){return(getVal(sim,'steps')||[]).length*10;}
+function totalScore(){return Object.keys(SC).reduce(function(t,k){return t+Object.values(SC[k]||{}).filter(Boolean).length*10;},0);}
+window.toggleScore=function(cid,n){if(!SC[cid])SC[cid]={};SC[cid][n]=!SC[cid][n];lsSaveSC();render();};
+window.toggleUnlock=function(cid){UL[cid]=!UL[cid];lsSaveUL();renderMgr();render();};
+window.openAllAns=function(){SIMS.forEach(function(s){UL[s.id]=true;});lsSaveUL();renderMgr();render();};
+window.closeAllAns=function(){UL={};lsSaveUL();renderMgr();render();};
+
+/* ── RENDER ── */
+function render(){
+  var app=document.getElementById('app');
+  if(!app)return;
+  var html='';
+  if(S.screen==='cards') html=rCards();
+  else if(S.screen==='claim') html=rClaim();
+  else if(S.screen==='unclaim') html=rUnclaim();
+  app.innerHTML=html;
+}
+function renderMgr(){
+  var ov=document.getElementById('mgr-ov');
+  if(ov) ov.innerHTML=rManager();
+}
+
+/* ── rCARDS ── */
+function rCards(){
+  var sim=SIMS[S.cur],P=Pc(sim),cl=getClaim(sim);
+  var topbar='<div class="top-bar"><div style="font-size:11px;color:#999">'+totalScore()+' נק׳ מצטבר</div>'
+    +'<button class="mgr-btn" onclick="showLogin()"><i class="ti ti-settings" style="font-size:12px;margin-left:4px"></i>כניסת מנהלת מו&quot;פ</button></div>';
+  var nums='<div class="nav-nums">'+SIMS.map(function(s,i){
+    var cl2=getClaim(s);
+    return '<button class="nnum'+(i===S.cur?' active':'')+'" style="'+(i===S.cur?'background:'+P.main+';':'')+'" onclick="setCard('+i+')">'
+      +(cl2?'<span style="color:'+(i===S.cur?'#fff':'#22c55e')+'">'+s.id+'</span>':s.id)+'</button>';
+  }).join('')+'</div>';
+  var head='<div class="card-head"><div class="card-tags">'
+    +'<span class="tag-main" style="background:'+P.main+'">'+esc(sim.axis)+'</span>'
+    +'<span class="tag-sec">'+esc(sim.type)+'</span>'
+    +'<span class="diff">'+esc(sim.difficulty)+'</span></div>'
+    +'<h2 class="card-title" style="color:'+P.dim+'">'+esc(getVal(sim,'title')||sim.title)+'</h2>'
+    +'<p class="card-sub" style="color:'+P.dim+'"><i class="ti ti-user" style="font-size:13px"></i>'+esc(getVal(sim,'client')||sim.client)
+    +'<span style="opacity:.3">|</span><i class="ti ti-clock" style="font-size:13px"></i>'+esc(getVal(sim,'duration')||sim.duration)+'</p></div>';
+  var tabIcon=function(i){if(i===4)return UL[sim.id]?'ti-lock-open':'ti-lock';return ICONS[i];};
+  var tabsHtml='<div class="tabs">'+TABS.map(function(t,i){
+    return '<button class="ctab" onclick="setTab('+i+')" style="border-bottom-color:'+(i===S.tab?P.main:'transparent')
+      +';color:'+(i===S.tab?P.main:'#666')+';opacity:'+(i===S.tab?1:.7)+';font-weight:'+(i===S.tab?700:400)+';">'
+      +'<i class="ti '+tabIcon(i)+'"></i>'+esc(t)+'</button>';
+  }).join('')+'</div>';
+  var content='';
+  if(S.tab===0){
+    content='<p class="intro-text">'+esc(getVal(sim,'intro'))+'</p>'
+      +'<div class="goals-box"><div class="gl"><i class="ti ti-target" style="font-size:12px;margin-left:4px"></i>מטרות הסימולציה:</div>'
+      +'<ul>'+getVal(sim,'goals').map(function(g){return'<li>'+esc(g)+'</li>';}).join('')+'</ul></div>';
+  } else if(S.tab===1){
+    content='<pre class="case-text">'+esc(getVal(sim,'caseText'))+'</pre>'
+      +'<div class="cues-box"><div class="cl"><i class="ti ti-map-pin" style="font-size:12px;margin-left:4px"></i>שאלות מיפוי מפתח:</div>'
+      +getVal(sim,'cues').map(function(q){return'<div class="cue-item">• '+esc(q)+'</div>';}).join('')+'</div>';
+  } else if(S.tab===2){
+    var stps=getVal(sim,'steps');
+    var sc=cardScore(sim.id),mx=cardMax(sim);
+    content=stps.map(function(st){
+      var done=!!(SC[sim.id]&&SC[sim.id][st.n]);
+      return '<div class="step-row"><div class="step-circ" style="background:'+P.main+'">'+st.n+'</div>'
+        +'<div style="flex:1"><div style="display:flex;align-items:center;flex-wrap:wrap;margin-bottom:3px">'
+        +'<span class="step-lbl">'+esc(st.label)+'</span>'
+        +'<span class="step-t" style="background:'+P.tb+';color:'+P.dim+'"><i class="ti ti-clock" style="font-size:10px"></i>'+esc(st.t)+'</span></div>'
+        +'<p class="step-desc">'+esc(st.desc)+'</p></div>'
+        +'<button class="score-btn '+(done?'done':'undone')+'" onclick="toggleScore('+sim.id+','+st.n+')">'
+        +(done?'✓ בוצע':'סמן בוצע')+'</button></div>';
+    }).join('')
+    +'<div class="score-summary" style="background:'+P.lb+';color:'+P.dim+'">'
+    +'ניקוד כרטיס: <strong>'+sc+'/'+mx+'</strong> נק׳ &nbsp;|&nbsp; סה"כ: '+totalScore()+' נק׳</div>';
+  } else if(S.tab===3){
+    content=getVal(sim,'discussion').map(function(q,i){
+      return '<div class="disc-row"><span class="disc-n" style="color:'+P.main+'">'+(i+1)+'.</span><p class="disc-q">'+esc(q)+'</p></div>';
+    }).join('');
+  } else if(S.tab===4){
+    if(!UL[sim.id]){
+      content='<div class="ans-locked"><div class="lock-ico"><i class="ti ti-lock"></i></div>'
+        +'<p>כרטיסיית התשובות נעולה.<br>מנהלת מו&quot;פ יכולה לפתוח אותה עבורכם.</p></div>';
+    } else {
+      var cols=['#1A6B6B','#1B3B6F','#4A1F78','#8B1847','#C05A00','#15803d'];
+      content=(sim.answers||[]).map(function(sec,si){
+        return '<div class="ans-section"><div class="ans-hd" style="background:'+cols[si%cols.length]+'">'+esc(sec.label)+'</div>'
+          +'<div class="ans-bd">'+esc(sec.text)+'</div></div>';
+      }).join('');
+    }
+  }
+  var clBar=cl
+    ?'<div class="claim-bar cb-taken"><span><i class="ti ti-users" style="font-size:13px;margin-left:5px"></i><strong>נלקח ע"י:</strong> '+cl.members.map(esc).join(' · ')+'</span>'
+      +'<button class="btn-unclaim" onclick="showUnclaim('+S.cur+')"><i class="ti ti-x" style="font-size:11px"></i> בטל בחירה</button></div>'
+    :'<div class="claim-bar cb-free"><button class="claim-action-btn" style="background:'+P.main+'" onclick="showClaim('+S.cur+')">'
+      +'<i class="ti ti-check" style="font-size:13px;margin-left:4px"></i>בחר כרטיס זה לתרגול</button></div>';
+  var dots='<div class="foot-dots">'+SIMS.map(function(s,i){
+    return '<div class="fdot'+(i===S.cur?' active':'')+'" style="'+(i===S.cur?'background:'+P.main:'')+'"></div>';
+  }).join('')+'</div>';
+  var foot='<div class="card-foot">'+dots+'<div class="foot-nav">'
+    +(S.cur>0?'<button onclick="navigate(-1)">› הבא</button>':'')
+    +(S.cur<SIMS.length-1?'<button onclick="navigate(1)">‹ קודם</button>':'')
+    +'</div></div>';
+  return topbar+nums+'<div class="card">'+head+tabsHtml+'<div class="tab-content">'+content+'</div>'+clBar+foot+'</div>';
+}
+
+/* ── rCLAIM / rUNCLAIM ── */
+function rClaim(){
+  var sim=SIMS[S.cIdx||0],P=Pc(sim);
+  var err=S.msg&&S.msgT==='e'?'<div class="errmsg">'+esc(S.msg)+'</div>':'';
+  return '<div class="screen-wrap"><div class="screen-box">'
+    +'<div class="sc-title">בחירת כרטיסייה</div>'
+    +'<div class="sc-sub"><span class="tag-main" style="background:'+P.main+';font-size:11px;padding:3px 10px;border-radius:20px">'+esc(sim.axis)+'</span> '+esc(sim.title)+'</div>'
+    +err
+    +'<div class="fl">שם חבר/ת קבוצה 1 (חובה)</div><input class="fi" oninput="S.cNames[0]=this.value" placeholder="שם...">'
+    +'<div class="fl">שם חבר/ת קבוצה 2 (חובה)</div><input class="fi" oninput="S.cNames[1]=this.value" placeholder="שם...">'
+    +'<div class="fl">שם חבר/ת קבוצה 3 (אופציונלי)</div><input class="fi" oninput="S.cNames[2]=this.value" placeholder="שם...">'
+    +'<div class="btns-row"><button class="btns" onclick="goCards()">ביטול</button>'
+    +'<button class="btnp" style="background:'+P.main+'" onclick="submitClaim()">אשר בחירה</button></div>'
+    +'</div></div>';
+}
+function rUnclaim(){
+  var sim=SIMS[S.cIdx||0],P=Pc(sim),cl=getClaim(sim);
+  var names=cl?cl.members.map(esc).join(' · '):'';
+  return '<div class="screen-wrap"><div class="screen-box">'
+    +'<div class="sc-title">ביטול בחירת כרטיס</div>'
+    +'<p style="font-size:14px;color:#555;margin-bottom:12px"><strong>'+esc(sim.title)+'</strong></p>'
+    +'<div style="background:#fff5f5;border:1px solid #fca5a5;border-radius:10px;padding:12px;margin-bottom:14px;font-size:14px">'
+    +'<div style="font-size:11px;color:#888;margin-bottom:3px">הקבוצה הבוחרת:</div>'
+    +'<strong>'+names+'</strong></div>'
+    +'<div class="btns-row"><button class="btns" onclick="goCards()">שמור בחירה</button>'
+    +'<button class="btnp" style="background:#dc2626" onclick="confirmUnclaim()"><i class="ti ti-trash" style="font-size:12px"></i> כן, בטל</button></div>'
+    +'</div></div>';
+}
+
+/* ── NAVIGATION ── */
+function navigate(d){S.cur=Math.max(0,Math.min(SIMS.length-1,S.cur+d));S.tab=0;render();}
+function setCard(i){S.cur=i;S.tab=0;render();}
+function setTab(i){S.tab=i;render();}
+function showClaim(idx){S.cIdx=idx;S.cNames=['','',''];S.msg='';S.screen='claim';render();}
+function submitClaim(){
+  var names=S.cNames.map(function(n){return n.trim();}).filter(Boolean);
+  if(names.length<2){S.msg='יש למלא לפחות שני שמות';S.msgT='e';render();return;}
+  var sim=SIMS[S.cIdx];
+  if(S.groups.find(function(g){return g.cardId===sim.id;})){S.msg='כרטיס זה כבר נלקח';S.msgT='e';render();return;}
+  S.groups.push({cardId:sim.id,members:names});lsSaveGrp();
+  S.screen='cards';S.msg='';render();
+}
+function showUnclaim(idx){S.cIdx=idx;S.screen='unclaim';render();}
+function confirmUnclaim(){
+  var sim=SIMS[S.cIdx];
+  S.groups=S.groups.filter(function(g){return g.cardId!==sim.id;});
+  lsSaveGrp();S.screen='cards';render();
+}
+
+/* ── MANAGER ── */
+function showLogin(){
+  var pw=window.prompt('כניסת מנהלת מו"פ\nהזיני סיסמה:','');
+  if(pw===null)return;
+  if(pw.trim()===MANAGER_PW){
+    S.screen='manager';S.mgrTab=0;S.msg='';S.mgrAssignCard=null;
+    var ov=document.getElementById('mgr-ov');
+    if(ov){ov.style.cssText='display:block;position:fixed;top:0;left:0;right:0;bottom:0;z-index:8000;background:#f0f2f5;overflow-y:auto;direction:rtl;font-family:Heebo,Arial,sans-serif;';ov.innerHTML=rManager();}
+  } else {window.alert('סיסמה שגויה');}
+}
+function exitMgr(){
+  var ov=document.getElementById('mgr-ov');
+  if(ov){ov.style.display='none';ov.innerHTML='';}
+  S.screen='cards';S.msg='';render();
+}
+function setMgrTab(t){S.mgrTab=t;S.msg='';S.mgrAssignCard=null;renderMgr();}
+function setMgrEIdx(i){saveET();S.mgrEIdx=i;S.mgrETab=0;renderMgr();}
+function setMgrETab(t){saveET();S.mgrETab=t;renderMgr();}
+
+function rManager(){
+  var body=S.mgrTab===0?rOverview():rEdit();
+  var tabs='<div class="mgr-tabs">'
+    +'<button class="mtab'+(S.mgrTab===0?' active':'')+'" onclick="setMgrTab(0)">סקירת קבוצות</button>'
+    +'<button class="mtab'+(S.mgrTab===1?' active':'')+'" onclick="setMgrTab(1)">עריכת תוכן</button>'
+    +'</div>';
+  return '<div class="mgr-panel">'
+    +'<div class="mgr-head"><span class="mgr-head-t"><i class="ti ti-settings" style="margin-left:6px;font-size:16px"></i>לוח מנהלת מו&quot;פ</span>'
+    +'<button class="btns" onclick="exitMgr()"><i class="ti ti-x" style="font-size:12px;margin-left:4px"></i>יציאה</button></div>'
+    +(S.msg?'<div class="'+(S.msgT==='o'?'okmsg':'errmsg')+'">'+esc(S.msg)+'</div>':'')
+    +tabs+body+'</div>';
+}
+function renderMgr(){var ov=document.getElementById('mgr-ov');if(ov)ov.innerHTML=rManager();}
+
+function rOverview(){
+  var rows=SIMS.map(function(sim){
+    var cl=getClaim(sim),Pi=PALETTE[sim.p];
+    var isUnlocked=!!UL[sim.id];
+    var unlockBtn='<button style="padding:5px 10px;border-radius:8px;border:none;background:'+(isUnlocked?'#15803d':'#888')+';color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:Heebo,Arial,sans-serif" onclick="toggleUnlock('+sim.id+')">'
+      +(isUnlocked?'🔒 נעל':'🔓 פתח')+'</button>';
+    var assignForm='';
+    if(!cl&&S.mgrAssignCard===sim.id){
+      assignForm='<div class="assign-form">'
+        +'<input class="assign-input" placeholder="שם 1 (חובה)" oninput="S.mgrAssignNames[0]=this.value">'
+        +'<input class="assign-input" placeholder="שם 2 (חובה)" oninput="S.mgrAssignNames[1]=this.value">'
+        +'<input class="assign-input" placeholder="שם 3 (אופציונלי)" oninput="S.mgrAssignNames[2]=this.value">'
+        +'<div class="assign-btns">'
+        +'<button class="btns" style="padding:5px 12px;font-size:12px" onclick="S.mgrAssignCard=null;renderMgr()">ביטול</button>'
+        +'<button class="btnp" style="background:#15803d;padding:5px 12px;font-size:12px" onclick="submitMgrAssign('+sim.id+')">הקצה</button>'
+        +'</div></div>';
+    }
+    var score=cardScore(sim.id),mx=cardMax(sim);
+    var actions=cl
+      ?'<div style="display:flex;gap:5px;align-items:center">'
+        +'<button style="padding:5px 10px;border-radius:8px;border:none;background:'+(isUnlocked?'#15803d':'#64748b')+';color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:Heebo,Arial,sans-serif" onclick="toggleUnlock('+sim.id+')">'+(isUnlocked?'🔒 נעול':'🔓 פתח תשובות')+'</button>'
+        +'<button class="btndanger" onclick="clearClaim('+sim.id+')">🗑 פנה</button></div>'
+      :'<button class="btn-assign" onclick="S.mgrAssignCard='+sim.id+';S.mgrAssignNames=[\'\',\'\',\'\'];renderMgr()">+ הקצה</button>';
+    return '<div style="margin-bottom:6px"><div class="ov-row" style="background:'+(cl?Pi.lb:'#f8f9fa')+'">'
+      +'<div class="ov-num" style="background:'+Pi.main+'">'+sim.id+'</div>'
+      +'<div class="ov-info"><div class="ov-title">'+esc(sim.title)+'</div>'
+      +(cl?'<div class="ov-names">✓ '+cl.members.map(esc).join(' · ')+(score?' &nbsp; '+score+'/'+mx+' נק׳':'')+'</div>'
+           :'<div class="ov-free">פנוי</div>')+'</div>'
+      +actions+'</div>'+assignForm+'</div>';
+  }).join('');
+  var openCount=Object.values(UL).filter(Boolean).length;
+  return '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">'
+    +'<div style="font-size:13px;color:#555">'+S.groups.length+' מתוך '+SIMS.length+' נלקחו'+(openCount?' &nbsp;·&nbsp;<span style="color:#15803d">'+openCount+' פתוחות</span>':'')+' </div>'
+    +'<div style="display:flex;gap:6px">'
+    +'<button style="padding:5px 12px;border-radius:8px;border:none;background:#15803d;color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:Heebo,Arial,sans-serif" onclick="openAllAns()">🔓 פתח כל התשובות</button>'
+    +'<button style="padding:5px 12px;border-radius:8px;border:1px solid #ddd;background:#f5f5f5;color:#555;font-size:11px;font-weight:700;cursor:pointer;font-family:Heebo,Arial,sans-serif" onclick="closeAllAns()">🔒 נעל הכל</button>'
+    +'</div></div>'+rows;
+}
+function clearClaim(cid){S.groups=S.groups.filter(function(g){return g.cardId!==cid;});lsSaveGrp();S.msg='הכרטיס פונה ✓';S.msgT='o';renderMgr();}
+function submitMgrAssign(cid){
+  var names=S.mgrAssignNames.map(function(n){return n.trim();}).filter(Boolean);
+  if(names.length<2){S.msg='יש למלא לפחות שני שמות';S.msgT='e';renderMgr();return;}
+  S.groups.push({cardId:cid,members:names});lsSaveGrp();
+  S.mgrAssignCard=null;S.msg='הקבוצה הוקצתה ✓';S.msgT='o';renderMgr();
+}
+
+/* ── EDIT ── */
+function simDraft(sim){var e=S.edits[sim.id]||{};return{title:e.title!==undefined?e.title:sim.title,client:e.client!==undefined?e.client:sim.client,duration:e.duration!==undefined?e.duration:sim.duration,intro:e.intro!==undefined?e.intro:sim.intro,goals:e.goals!==undefined?e.goals:sim.goals.join('\n'),caseText:e.caseText!==undefined?e.caseText:sim.caseText,cues:e.cues!==undefined?e.cues:sim.cues.join('\n'),steps:e.steps!==undefined?e.steps:JSON.stringify(sim.steps),discussion:e.discussion!==undefined?e.discussion:sim.discussion.join('\n')};}
+function saveET(){
+  var sim=SIMS[S.mgrEIdx];if(!sim)return;
+  if(!S.edits[sim.id])S.edits[sim.id]={};var e=S.edits[sim.id];
+  var get=function(id){var el=document.getElementById(id);return el?el.value:null;};
+  var t=S.mgrETab;
+  if(t===0){var ti=get('e-title'),cl=get('e-client'),du=get('e-dur'),intro=get('e-intro'),goals=get('e-goals');if(ti!==null)e.title=ti;if(cl!==null)e.client=cl;if(du!==null)e.duration=du;if(intro!==null)e.intro=intro;if(goals!==null)e.goals=goals;}
+  else if(t===1){var ct=get('e-case'),cues=get('e-cues');if(ct!==null)e.caseText=ct;if(cues!==null)e.cues=cues;}
+  else if(t===2){var st=get('e-steps');if(st!==null)e.steps=st;}
+  else if(t===3){var disc=get('e-disc');if(disc!==null)e.discussion=disc;}
+  lsSaveEd();
+}
+function saveEdit(){saveET();S.msg='נשמר ✓';S.msgT='o';renderMgr();}
+function rEdit(){
+  var sim=SIMS[S.mgrEIdx]||SIMS[0],d=simDraft(sim);
+  var picker='<div class="edit-tabs">'+SIMS.map(function(s,i){
+    return '<button class="etab'+(i===S.mgrEIdx?' active':'')+'" onclick="setMgrEIdx('+i+')">'+s.id+'</button>';
+  }).join('')+'</div>';
+  var etabs='<div class="edit-tabs">'
+    +['הסבר','מקרה','צעדים','דיון'].map(function(t,i){
+      return '<button class="etab'+(i===S.mgrETab?' active':'')+'" onclick="setMgrETab('+i+')">'+t+'</button>';
+    }).join('')+'</div>';
+  var fields='';
+  if(S.mgrETab===0){fields='<div class="edit-section"><div class="edit-lbl">כותרת</div><input class="edit-in" id="e-title" value="'+esc(d.title)+'"></div>'
+    +'<div class="edit-section"><div class="edit-lbl">שם הפונה</div><input class="edit-in" id="e-client" value="'+esc(d.client)+'"></div>'
+    +'<div class="edit-section"><div class="edit-lbl">משך</div><input class="edit-in" id="e-dur" value="'+esc(d.duration)+'" style="width:180px"></div>'
+    +'<hr style="border:none;border-top:1px solid #eee;margin:8px 0">'
+    +'<div class="edit-section"><div class="edit-lbl">הקדמה</div><textarea class="edit-ta" id="e-intro" rows="4">'+esc(d.intro)+'</textarea></div>'
+    +'<div class="edit-section"><div class="edit-lbl">מטרות (שורה לכל מטרה)</div><textarea class="edit-ta" id="e-goals" rows="4">'+esc(d.goals)+'</textarea></div>';}
+  else if(S.mgrETab===1){fields='<div class="edit-section"><div class="edit-lbl">תיאור המקרה</div><textarea class="edit-ta" id="e-case" rows="7">'+esc(d.caseText)+'</textarea></div>'
+    +'<div class="edit-section"><div class="edit-lbl">שאלות מיפוי (שורה לכל שאלה)</div><textarea class="edit-ta" id="e-cues" rows="4">'+esc(d.cues)+'</textarea></div>';}
+  else if(S.mgrETab===2){fields='<div class="edit-section"><div class="edit-lbl">צעדים (JSON)</div><textarea class="edit-ta" id="e-steps" rows="8">'+esc(d.steps)+'</textarea></div>';}
+  else if(S.mgrETab===3){fields='<div class="edit-section"><div class="edit-lbl">שאלות דיון (שורה לכל שאלה)</div><textarea class="edit-ta" id="e-disc" rows="6">'+esc(d.discussion)+'</textarea></div>';}
+  return picker+etabs+fields
+    +'<div style="display:flex;justify-content:flex-end;margin-top:12px">'
+    +'<button class="btnp" style="background:#1A6B6B" onclick="saveEdit()"><i class="ti ti-device-floppy" style="font-size:13px;margin-left:5px"></i>שמור שינויים</button></div>';
+}
+
+function goCards(){S.screen="cards";S.msg="";render();}
+/* ── INIT ── */
+lsLoad();
+render();
+
+
+/* Sync UL changes across tabs/windows */
+window.addEventListener('storage', function(e){
+  if(e.key === ULK){
+    try{UL = e.newValue ? JSON.parse(e.newValue) : {};}catch(err){UL={};}
+    render();
+  }
+});
+/* Landing button */
+document.getElementById('enterBtn').addEventListener('click',function(){
+  var ld=document.getElementById('landing');
+  if(!ld)return;
+  ld.style.transition='opacity .4s';ld.style.opacity='0';
+  setTimeout(function(){ld.parentNode.removeChild(ld);},420);
+});
+</script>
+</body>
+</html>
